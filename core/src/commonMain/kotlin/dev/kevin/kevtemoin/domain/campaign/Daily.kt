@@ -1,15 +1,27 @@
 package dev.kevin.kevtemoin.domain.campaign
 
+import dev.kevin.kevtemoin.domain.generator.CaseGenerator
 import dev.kevin.kevtemoin.domain.generator.GenParams
-import dev.kevin.kevtemoin.domain.generator.LevelGenerator
-import dev.kevin.kevtemoin.domain.model.Level
+import dev.kevin.kevtemoin.domain.generator.LieKind
+import dev.kevin.kevtemoin.domain.model.Case
+import dev.kevin.kevtemoin.domain.model.Quarter
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** L'affaire du jour : une par jour, la même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    /** Réglages du jour : un quartier qui tourne, une photo bien remplie, toutes les familles de mensonges. */
+    fun params(day: Long): GenParams =
+        GenParams(
+            quarter = Quarter.entries[(day % Quarter.entries.size).toInt()],
+            walls = 3,
+            grounds = 2,
+            passerby = true,
+            lies = LieKind.entries.toSet(),
+            unlocked = LieKind.entries.toSet(),
+            confirm = 0.8,
+            subtle = day % 2 == 0L,
+        )
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun level(day: Long): Case = CaseGenerator.generate(params(day), DAY_SEED + day)
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(

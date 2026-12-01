@@ -23,7 +23,7 @@ class SaveTest {
         Progress(
             level = 4,
             stars = listOf(3, 2, 1),
-            run = SavedRun(listOf(2, 0), undos = 1, hints = 2),
+            run = SavedRun(listOf(2, 0), retries = 1, hints = 2),
             daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5)), lastWin = 20_799, streak = 4, bestStreak = 9),
             settings = GameSettings(music = 0.0, sfx = 0.5, haptics = false),
             writes = 12,

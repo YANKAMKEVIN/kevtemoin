@@ -1,79 +1,52 @@
 package dev.kevin.kevtemoin.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
-
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une enquête : le détail trouvé ([found], numéro d'élément), les touchers à côté ([misses]),
+ * le témoin accusé à tort ([accused]) quand la partie est perdue.
  */
-data class GameState(
-    val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
-    val status: Status,
-    val loss: LossReason? = null,
-) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+data class CaseState(
+    val case: Case,
+    val found: Int? = null,
+    val misses: Int = 0,
+    val accused: Int? = null,
+    val status: Status = Status.PLAYING,
+)
 
-    val remaining: Int get() = level.queue.size - served
-
-    val freeSlots: Int get() = quay.count { it == null }
-}
-
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
-
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un geste du joueur. L'écran l'explique et l'anime tel quel. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
-    data class Moved(
-        val state: GameState,
-        val events: List<MoveEvent>,
+    /** Le détail touché contredit un témoin : il est entouré. */
+    data class Found(
+        val item: Int,
+        val state: CaseState,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
+    /**
+     * Le détail touché ne contredit personne. S'il confirme la phrase d'un témoin, [confirms] le nomme
+     * (c'est ce qui apprend : « comme l'a dit Kofi »).
+     */
+    data class Missed(
+        val item: Int,
+        val confirms: Int?,
+        val state: CaseState,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Le menteur est démasqué. */
+    data class Solved(
+        val witness: Int,
+        val state: CaseState,
+    ) : MoveResult
+
+    /** Ce témoin disait vrai : l'enquête est perdue (un toucher la reprend). */
+    data class Wrong(
+        val witness: Int,
+        val state: CaseState,
+    ) : MoveResult
+
+    /** On n'accuse pas sans preuve : il faut d'abord trouver le détail. */
+    data object NeedDetail : MoveResult
+
+    /** Geste sans objet (enquête finie, numéro inconnu). */
     data object Ignored : MoveResult
 }
