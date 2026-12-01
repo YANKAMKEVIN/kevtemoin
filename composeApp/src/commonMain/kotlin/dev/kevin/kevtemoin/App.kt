@@ -1,0 +1,43 @@
+package dev.kevin.kevtemoin
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import dev.kevin.kevtemoin.presentation.AppConfig
+import dev.kevin.kevtemoin.presentation.AppController
+import dev.kevin.kevtemoin.presentation.navigation.AppNavigator
+import dev.kevin.kevtemoin.resources.Res
+import dev.kevin.kevtemoin.ui.components.LocalAnimated
+import dev.kevin.kevtemoin.ui.components.LocalUiFeedback
+import dev.kevin.kevtemoin.ui.navigation.AppNavHost
+import dev.kevin.kevtemoin.ui.navigation.LocalEdgeSwipeBack
+import dev.kevin.kevtemoin.ui.theme.GareTheme
+import dev.kevin.kit.ui.PlatformServices
+import org.koin.compose.koinInject
+
+/** Point d'entrée Compose partagé par Android, iOS et le bureau (tests). Koin est démarré par la plateforme. */
+@Composable
+fun App(
+    services: PlatformServices = koinInject(),
+    controller: AppController = koinInject(),
+    navigator: AppNavigator = koinInject(),
+    config: AppConfig = koinInject(),
+) {
+    LaunchedEffect(Unit) {
+        controller.loadSounds { path -> Res.readBytes(path) }
+        controller.followMusic()
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { controller.onBackground(true) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { controller.onBackground(false) }
+    GareTheme {
+        CompositionLocalProvider(
+            LocalUiFeedback provides controller::uiTap,
+            LocalEdgeSwipeBack provides services.edgeSwipeBack,
+            LocalAnimated provides !config.fast,
+        ) {
+            AppNavHost(navigator)
+        }
+    }
+}
