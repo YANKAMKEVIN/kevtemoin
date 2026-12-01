@@ -3,7 +3,9 @@ package dev.kevin.kevtemoin.data.save
 import dev.kevin.kevtemoin.domain.model.DailyProgress
 import dev.kevin.kevtemoin.domain.model.GameSettings
 import dev.kevin.kevtemoin.domain.model.Progress
+import dev.kevin.kevtemoin.domain.rules.Rules
 import dev.kevin.kevtemoin.domain.session.SavedRun
+import dev.kevin.kevtemoin.domain.solver.Verifier
 import dev.kevin.kit.save.Lenient
 import dev.kevin.kit.save.SaveFormat
 import kotlinx.serialization.json.JsonArray
@@ -25,6 +27,7 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private const val MAX_LEVEL = 100_000L
     private const val MAX_MOVES = 60
+    private const val MAX_ITEM = 64
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,14 +69,20 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
-        return SavedRun(
-            moves = moves,
-            undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
-            hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
-        )
+        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf(::isMove) } ?: emptyList()
+        if (moves.size > MAX_MOVES) return null
+        // Des indices demandés sans geste joué comptent aussi : ils coûtent une étoile.
+        val run =
+            SavedRun(
+                moves = moves,
+                retries = Lenient.int(o["retries"], 0, MAX_COUNT, 0).toInt(),
+                hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+            )
+        return run.takeIf { it != SavedRun() }
     }
+
+    /** Un geste : un élément touché (0..63) ou une accusation (voir [Rules.ACCUSE]). */
+    private fun isMove(m: Int): Boolean = m in 0 until MAX_ITEM || m in Rules.ACCUSE until Rules.ACCUSE + Verifier.MAX_WITNESSES
 
     override fun encode(data: Progress): String =
         buildJsonObject {
@@ -105,7 +114,7 @@ object ProgressFormat : SaveFormat<Progress> {
     private fun encodeRun(run: SavedRun): JsonObject =
         buildJsonObject {
             put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
-            put("undos", run.undos)
+            put("retries", run.retries)
             put("hints", run.hints)
         }
 }

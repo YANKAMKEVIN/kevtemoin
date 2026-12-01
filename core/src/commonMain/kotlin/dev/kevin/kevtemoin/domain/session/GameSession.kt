@@ -1,65 +1,49 @@
 package dev.kevin.kevtemoin.domain.session
 
-import dev.kevin.kevtemoin.domain.model.Blocker
-import dev.kevin.kevtemoin.domain.model.Dest
-import dev.kevin.kevtemoin.domain.model.GameState
-import dev.kevin.kevtemoin.domain.model.Level
+import dev.kevin.kevtemoin.domain.model.Case
+import dev.kevin.kevtemoin.domain.model.CaseState
 import dev.kevin.kevtemoin.domain.model.MoveResult
 import dev.kevin.kevtemoin.domain.model.Status
 import dev.kevin.kevtemoin.domain.rules.Rules
-import dev.kevin.kevtemoin.domain.solver.Solver
 import dev.kevin.kevtemoin.domain.solver.Verdict
+import dev.kevin.kevtemoin.domain.solver.Verifier
+import dev.kevin.kevtemoin.domain.text.Explain
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
+/** Les marches de l'indice : la méthode, puis la loupe, puis (détail trouvé) le sujet à comparer. */
+enum class HintStep { METHOD, ZONE, COMPARE }
 
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
+/** Un indice qui explique le raisonnement ; [focus] est l'élément autour duquel la loupe se pose. */
+data class Hint(
+    val step: HintStep,
+    val text: String,
+    val focus: Int? = null,
+)
 
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/** Enquête en cours, telle qu'on la sauvegarde : les gestes joués et l'aide utilisée. */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
-    val undos: Int = 0,
+    val retries: Int = 0,
     val hints: Int = 0,
 )
 
 /**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
+ * Une enquête : état courant, historique (pour reprendre après une fausse accusation), indices et
+ * décompte de l'aide utilisée pour les étoiles.
  */
 class GameSession(
-    val level: Level,
+    val case: Case,
     saved: SavedRun = SavedRun(),
 ) {
-    private val history = ArrayList<GameState>()
+    /** La réponse, déduite des faits visibles par le moteur. */
+    val solution: Verdict.Unique = checkNotNull(Verifier.solve(case)) { "Affaire injuste : ${Verifier.verify(case)}" }
+
+    private val history = ArrayList<CaseState>()
     private val played = ArrayList<Int>()
 
-    var state: GameState = Rules.initial(level)
+    var state: CaseState = Rules.initial(case)
         private set
 
-    var undos: Int = saved.undos
+    var retries: Int = saved.retries
         private set
 
     var hints: Int = saved.hints
@@ -67,99 +51,74 @@ class GameSession(
 
     val moves: List<Int> get() = played.toList()
 
-    val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
+    /** Après une fausse accusation, on reprend juste avant. */
+    val canRetry: Boolean get() = state.status == Status.LOST && history.isNotEmpty()
 
     init {
-        // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        // Une sauvegarde abîmée s'arrête au premier geste sans effet : l'enquête reste jouable.
+        for (move in saved.moves) {
+            if (play(move) == null) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
-        if (result is MoveResult.Moved) {
-            history += state
-            played += busId
-            state = result.state
-        }
+    /** Joue un geste codé (voir [Rules.ACCUSE]) ; renvoie `null` s'il ne change rien. */
+    private fun play(move: Int): MoveResult? {
+        val result = Rules.play(state, move)
+        val next = Rules.stateOf(result) ?: return null
+        history += state
+        played += move
+        state = next
         return result
     }
 
-    fun undo(): Boolean {
-        if (!canUndo) return false
+    fun inspect(item: Int): MoveResult = play(item) ?: Rules.inspect(state, item)
+
+    fun accuse(witness: Int): MoveResult = play(Rules.ACCUSE + witness) ?: Rules.accuse(state, witness)
+
+    /** Reprend l'enquête juste avant la fausse accusation. */
+    fun retry(): Boolean {
+        if (!canRetry) return false
         state = history.removeAt(history.lastIndex)
         played.removeAt(played.lastIndex)
-        undos++
+        retries++
         return true
     }
 
     fun restart() {
         history.clear()
         played.clear()
-        state = Rules.initial(level)
-        undos = 0
+        state = Rules.initial(case)
+        retries = 0
         hints = 0
     }
 
-    fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
+    fun snapshot(): SavedRun = SavedRun(moves, retries, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
+    /** Demande un indice : il coûte une étoile, et chaque demande avance d'une marche. */
+    fun hint(): Hint? {
+        if (state.status != Status.PLAYING) return null
+        val step =
+            when {
+                state.found != null -> HintStep.COMPARE
+                hints == 0 -> HintStep.METHOD
+                else -> HintStep.ZONE
+            }
+        hints++
+        return hintFor(step)
+    }
+
+    private fun hintFor(step: HintStep): Hint =
+        when (step) {
+            HintStep.METHOD -> Hint(step, Explain.method(case))
+            HintStep.ZONE -> Hint(step, Explain.zone(case, solution.key), solution.key)
+            HintStep.COMPARE -> Hint(step, Explain.compare(case, checkNotNull(state.found)))
         }
 
-    /** Compte un indice demandé (il coûte une étoile). */
-    fun useHint() {
-        hints++
-    }
-
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
-    }
-
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
+    /** Étoiles d'une victoire : 3 sans aide ni erreur, 2 sans indice, 1 sinon. */
     fun stars(): Int =
         when {
-            hints == 0 && undos == 0 -> 3
+            hints == 0 && retries == 0 && state.misses == 0 -> 3
             hints == 0 -> 2
             else -> 1
         }
-
-    companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
-            }
-        }
-
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
-        }
-    }
 }

@@ -12,7 +12,7 @@ import dev.kevin.kevtemoin.presentation.GameClock
 import dev.kevin.kevtemoin.presentation.feedback.GameFeedback
 import dev.kevin.kevtemoin.presentation.navigation.AppNavigator
 import dev.kevin.kevtemoin.presentation.navigation.Route
-import dev.kevin.kevtemoin.scene.BoardScene
+import dev.kevin.kevtemoin.scene.CaseScene
 import kotlinx.coroutines.flow.StateFlow
 
 /** Une partie à l'écran : le déroulé vit dans [GameController] (Kotlin pur), ici la navigation. */
@@ -27,7 +27,7 @@ class GameViewModel(
 
     val state: StateFlow<GameUiState> = controller.state
 
-    val scene: BoardScene get() = controller.scene
+    val scene: CaseScene get() = controller.scene
 
     fun now(): Long = clock.now()
 
