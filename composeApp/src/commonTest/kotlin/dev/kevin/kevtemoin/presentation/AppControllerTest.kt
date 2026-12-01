@@ -54,7 +54,7 @@ class AppControllerTest {
     }
 
     @Test
-    fun `chaque geste de l'enquete a son bruit, et sa vibration sauf l'apparition`() {
+    fun `chaque geste de l'enquete a son bruit - et sa vibration sauf l'apparition`() {
         feedback.appear()
         feedback.found()
         feedback.miss()

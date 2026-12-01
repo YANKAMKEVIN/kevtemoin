@@ -32,7 +32,7 @@ class TextTest {
     ): Case = case.copy(witnesses = case.witnesses.mapIndexed { i, x -> if (i == w) x.copy(claim = fact) else x })
 
     @Test
-    fun `nombres, heures, elision et accords`() {
+    fun `nombres - heures - elision et accords`() {
         assertEquals("1 heure", Phrases.hour(1))
         assertEquals("10 heures", Phrases.hour(10))
         assertEquals("aucun poulet", Phrases.count(0, "poulet"))
@@ -49,7 +49,7 @@ class TextTest {
     }
 
     @Test
-    fun `les phrases des temoins - sur le lieu, sur soi, sur un autre`() {
+    fun `les phrases des temoins - sur le lieu - sur soi - sur un autre`() {
         assertEquals("Il était 8 heures pile, j’ai regardé l’heure.", Phrases.claim(SAMPLE, 0))
         assertEquals("La boutique avait déjà baissé son rideau.", Phrases.claim(SAMPLE, 1))
         assertEquals("Je tenais un panier, c’est tout.", Phrases.claim(SAMPLE, 2))
@@ -62,7 +62,7 @@ class TextTest {
     }
 
     @Test
-    fun `ce que montre un detail, et pourquoi un toucher tombe a cote`() {
+    fun `ce que montre un detail - et pourquoi un toucher tombe a cote`() {
         assertEquals("L’horloge marque 10 heures. Ça ne colle pas avec une des phrases : qui ment ?", Explain.found(SAMPLE, SAMPLE_CLOCK))
         assertEquals("La boutique a baissé son rideau. Comme l’a dit Kofi : rien ne cloche ici.", Explain.missed(SAMPLE, SAMPLE_SHOP, 1))
         assertTrue(Explain.missed(SAMPLE, SAMPLE_TEA, null).endsWith("Aucun témoin n’en parle."))

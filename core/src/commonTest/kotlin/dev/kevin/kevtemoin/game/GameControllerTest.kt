@@ -129,7 +129,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `toucher a cote explique, trouver puis accuser gagne`() =
+    fun `toucher a cote explique - trouver puis accuser gagne`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
             val c = controller(GameMode.Route(3), repo)
@@ -166,7 +166,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `accuser a tort explique, puis se reprend en un toucher`() =
+    fun `accuser a tort explique - puis se reprend en un toucher`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
@@ -191,7 +191,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `les indices avancent, la loupe se pose, recommencer efface tout`() =
+    fun `les indices avancent - la loupe se pose - recommencer efface tout`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
@@ -251,7 +251,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `le coffre s'ouvre a la dixieme affaire, la nouveaute s'annonce`() =
+    fun `le coffre s'ouvre a la dixieme affaire - la nouveaute s'annonce`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 10, stars = List(9) { 3 }))
             val c = controller(GameMode.Route(10), repo)

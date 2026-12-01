@@ -47,7 +47,7 @@ class VerifierTest {
     }
 
     @Test
-    fun `un sujet montre deux fois est refuse, montre une fois il suffit`() {
+    fun `un sujet montre deux fois est refuse - montre une fois il suffit`() {
         val twice =
             SAMPLE.copy(
                 witnesses = listOf(witness("Awa", Topic.MOMENT, Facts.YES), witness("Kofi", Topic.HEURE, 10, gender = Gender.M)),
@@ -60,7 +60,7 @@ class VerifierTest {
     }
 
     @Test
-    fun `structure - temoins, initiales, ciel, personnes`() {
+    fun `structure - temoins - initiales - ciel - personnes`() {
         assertEquals("De 1 à 3 témoins", reason(SAMPLE.copy(witnesses = emptyList())))
         val sameInitial = SAMPLE.witnesses.toMutableList().also { it[1] = it[1].copy(name = "Aminata") }
         assertEquals("Deux témoins ont la même initiale", reason(SAMPLE.copy(witnesses = sameInitial)))
@@ -75,7 +75,7 @@ class VerifierTest {
     }
 
     @Test
-    fun `mise en page - dans la photo, assez grand, sans chevauchement`() {
+    fun `mise en page - dans la photo - assez grand - sans chevauchement`() {
         fun moved(box: Box) = SAMPLE.copy(items = SAMPLE.items.toMutableList().also { it[SAMPLE_CLOCK] = Clock(10, box) })
         assertEquals("Élément hors de la photo", reason(moved(Box(99f, 30f, 16f, 16f))))
         assertEquals("Cible trop petite", reason(moved(Box(15f, 34f, 10f, 16f))))
@@ -83,7 +83,7 @@ class VerifierTest {
     }
 
     @Test
-    fun `phrases - limites, personnes, doublons, dementis sans detail`() {
+    fun `phrases - limites - personnes - doublons - dementis sans detail`() {
         assertEquals("Phrase hors limites", reason(withClaim(0, Fact(Topic.HEURE, 0))))
         assertEquals("Phrase sans personne", reason(withClaim(0, Fact(Topic.CHAPEAU, 1))))
         assertEquals("Phrase sans personne", reason(withClaim(0, Fact(Topic.HEURE, 3, 1))))

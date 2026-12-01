@@ -26,7 +26,7 @@ class CampaignTest {
     private val cases = (1..Campaign.LEVELS).map { Campaign.level(it) }
 
     @Test
-    fun `les 60 affaires sont justes - un seul temoin contredit, par un seul detail`() {
+    fun `les 60 affaires sont justes - un seul temoin contredit - par un seul detail`() {
         cases.forEachIndexed { i, case -> assertIs<Verdict.Unique>(Verifier.verify(case), "affaire ${i + 1}") }
     }
 
@@ -47,7 +47,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `six quartiers de dix, dans l'ordre`() {
+    fun `six quartiers de dix - dans l'ordre`() {
         assertEquals(Campaign.STAGES, Quarter.entries.size)
         cases.forEachIndexed { i, case -> assertEquals(Quarter.entries[i / Campaign.STAGE], case.quarter, "affaire ${i + 1}") }
         assertEquals(0, Campaign.stage(1))
@@ -56,7 +56,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `chaque nouveaute est le mensonge de l'affaire ou elle apparait, et jamais avant`() {
+    fun `chaque nouveaute est le mensonge de l'affaire ou elle apparait - et jamais avant`() {
         fun lieKind(n: Int): TopicKind =
             cases[n - 1].let {
                 it.witnesses[checkNotNull(Verifier.solve(it)).liar]
@@ -79,7 +79,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `la difficulte monte de quartier en quartier, et ne repete pas le sujet du mensonge`() {
+    fun `la difficulte monte de quartier en quartier - et ne repete pas le sujet du mensonge`() {
         val scores = cases.drop(4).map { Difficulty.score(it) }
         val stages = scores.chunked(Campaign.STAGE).map { it.average() }
         for (i in 1 until stages.size) assertTrue(stages[i] > stages[i - 1], "quartiers : $stages")
@@ -99,7 +99,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres la campagne, les affaires continuent sans fin`() {
+    fun `apres la campagne - les affaires continuent sans fin`() {
         for (n in Campaign.LEVELS + 1..Campaign.LEVELS + 12) {
             val case = Campaign.level(n)
             assertIs<Verdict.Unique>(Verifier.verify(case), "affaire $n")
@@ -116,7 +116,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `la serie du jour avance, se garde ou retombe`() {
+    fun `la serie du jour avance - se garde ou retombe`() {
         assertEquals(1, Daily.nextStreak(10, -1, 0))
         assertEquals(4, Daily.nextStreak(10, 9, 3))
         assertEquals(3, Daily.nextStreak(10, 10, 3))

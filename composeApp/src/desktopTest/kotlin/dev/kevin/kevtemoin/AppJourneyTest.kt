@@ -102,7 +102,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `du premier lancement au premier coffre, puis affaire du jour, carnet et reglages`() =
+    fun `du premier lancement au premier coffre - puis affaire du jour - carnet et reglages`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             firstCases()
@@ -226,7 +226,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")

@@ -52,7 +52,7 @@ class RulesTest {
     }
 
     @Test
-    fun `on n'accuse pas sans preuve, puis le bon temoin gagne et le mauvais perd`() {
+    fun `on n'accuse pas sans preuve - puis le bon temoin gagne et le mauvais perd`() {
         assertEquals(MoveResult.NeedDetail, Rules.accuse(start, 0))
         val found = (Rules.inspect(start, SAMPLE_CLOCK) as MoveResult.Found).state
         val wrong = assertIs<MoveResult.Wrong>(Rules.accuse(found, 1))
@@ -75,7 +75,7 @@ class RulesTest {
     }
 
     @Test
-    fun `un seul temoin - trouver le detail suffit, en un geste`() {
+    fun `un seul temoin - trouver le detail suffit - en un geste`() {
         val one = Campaign.level(1)
         val key = Rules.contradictions(one).single().first
         val solved = assertIs<MoveResult.Solved>(Rules.inspect(Rules.initial(one), key))

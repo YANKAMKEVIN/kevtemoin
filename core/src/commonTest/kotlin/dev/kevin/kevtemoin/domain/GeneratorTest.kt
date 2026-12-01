@@ -28,14 +28,14 @@ class GeneratorTest {
     private val all = LieKind.entries.toSet()
 
     @Test
-    fun `meme graine, meme affaire`() {
+    fun `meme graine - meme affaire`() {
         val p = GenParams(Quarter.PORT, walls = 3, grounds = 3, lies = all, unlocked = all, passerby = true)
         assertEquals(CaseGenerator.generate(p, 42), CaseGenerator.generate(p, 42))
         assertTrue(CaseGenerator.generate(p, 42) != CaseGenerator.generate(p, 43))
     }
 
     @Test
-    fun `chaque affaire generee est juste, dans tous les quartiers et tous les reglages`() {
+    fun `chaque affaire generee est juste - dans tous les quartiers et tous les reglages`() {
         for (quarter in Quarter.entries) {
             for (size in 0..Layout.SLOTS) {
                 val p = GenParams(quarter, walls = size, grounds = Layout.SLOTS - size, lies = all, unlocked = all, subtle = size % 2 == 0)
@@ -69,7 +69,7 @@ class GeneratorTest {
     }
 
     @Test
-    fun `sans les familles debloquees, ni quantites ni phrases sur les gens`() {
+    fun `sans les familles debloquees - ni quantites ni phrases sur les gens`() {
         val p = GenParams(Quarter.MARCHE, walls = 4, grounds = 4)
         repeat(SAMPLES * 2) { seed ->
             val case = CaseGenerator.generate(p, seed.toLong())
@@ -80,7 +80,7 @@ class GeneratorTest {
     }
 
     @Test
-    fun `la photo a son ciel, ses temoins, son passant, et la nuit au quartier de nuit`() {
+    fun `la photo a son ciel - ses temoins - son passant - et la nuit au quartier de nuit`() {
         val p = GenParams(Quarter.NUIT, walls = 4, grounds = 4, passerby = true, unlocked = all)
         repeat(SAMPLES) { seed ->
             val case = CaseGenerator.generate(p, seed.toLong())

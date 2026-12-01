@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
 
 class SessionTest {
     @Test
-    fun `sans aide ni erreur, trois etoiles`() {
+    fun `sans aide ni erreur - trois etoiles`() {
         val s = GameSession(SAMPLE)
         assertEquals(0, s.solution.liar)
         assertIs<MoveResult.Found>(s.inspect(SAMPLE_CLOCK))
@@ -30,7 +30,7 @@ class SessionTest {
     }
 
     @Test
-    fun `un toucher a cote coute une etoile, un indice deux`() {
+    fun `un toucher a cote coute une etoile - un indice deux`() {
         val s = GameSession(SAMPLE)
         assertIs<MoveResult.Missed>(s.inspect(SAMPLE_SHOP))
         s.inspect(SAMPLE_CLOCK)
@@ -42,7 +42,7 @@ class SessionTest {
     }
 
     @Test
-    fun `les indices avancent d'une marche - methode, loupe, comparaison`() {
+    fun `les indices avancent d'une marche - methode - loupe - comparaison`() {
         val s = GameSession(SAMPLE)
         val method = checkNotNull(s.hint())
         assertEquals(HintStep.METHOD, method.step)

@@ -31,7 +31,7 @@ class PaletteTest {
     }
 
     @Test
-    fun `textes de l'ecran - encre sur papier, blanc sur l'action, tampon rouge sur papier`() {
+    fun `textes de l'ecran - encre sur papier - blanc sur l'action - tampon rouge sur papier`() {
         val pairs =
             listOf(
                 "encre sur jaune" to (TemoinColors.Ink to TemoinColors.Gold),
