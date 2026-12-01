@@ -39,8 +39,9 @@ object Verifier {
         val pairs = Rules.contradictions(case)
         return when {
             pairs.isEmpty() -> Verdict.Invalid("Aucun témoin n'est contredit")
-            pairs.map { it.second }.distinct().size > 1 -> Verdict.Invalid("Plusieurs témoins sont contredits")
-            pairs.size > 1 -> Verdict.Invalid("Plusieurs détails contredisent le menteur")
+            // Chaque sujet n'est montré qu'une fois et chaque phrase a son sujet : une phrase n'est
+            // démentie que par un détail au plus, donc deux paires veulent dire deux menteurs.
+            pairs.size > 1 -> Verdict.Invalid("Plusieurs témoins sont contredits")
             else -> Verdict.Unique(liar = pairs[0].second, key = pairs[0].first)
         }
     }

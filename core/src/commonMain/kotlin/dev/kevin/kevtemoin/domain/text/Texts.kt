@@ -164,7 +164,7 @@ internal object Texts {
             Topic.CHAPEAU to "de son chapeau",
             Topic.LUNETTES to "de ses lunettes",
             Topic.MAINS to "de ce qu’[il|elle] tenait",
-            Topic.BANDAGE to "d’un pansement",
+            Topic.BANDAGE to "de son pansement",
             Topic.MOUILLE to "de ses habits",
         )
 

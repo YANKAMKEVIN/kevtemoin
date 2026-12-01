@@ -46,9 +46,9 @@ object Phrases {
     ): String = "${NUMBERS.getOrElse(n) { "$n" }} $noun${if (n > 1) "s" else ""}"
 
     /** « de Kofi », « d’Awa ». */
-    fun de(name: String): String = if (name.first().uppercaseChar() in VOWELS) "d’$name" else "de $name"
+    fun de(name: String): String = if (name.firstOrNull()?.uppercaseChar()?.let { it in VOWELS } == true) "d’$name" else "de $name"
 
-    private const val VOWELS = "AEIOUYÉÈÊÂÎÏÔH"
+    private const val VOWELS = "AEIOUÉÈÊÂÎÏÔH"
     private val AGREEMENT = Regex("""\[([^|\]]*)\|([^\]]*)\]""")
 
     /** Remplit un modèle : accords « [m|f] », prénom « %n », « %de ». */
