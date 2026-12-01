@@ -45,7 +45,7 @@ object Explain {
         val element = case.items[item]
         return when {
             element is Person && element.witness == Facts.NOBODY -> "Un passant du quartier : il ne témoigne pas."
-            element is Person -> case.witnesses[element.witness].let { Phrases.fill("Rien chez %n ne dément une phrase.", it.gender, it.name) }
+            element is Person -> fill("Rien chez %n ne dément une phrase.", case, element.witness)
             else -> "${shows(case, item, element.reveals().first())} Aucun témoin n’en parle."
         }
     }
@@ -119,7 +119,12 @@ object Explain {
         found: Int,
     ): String {
         val fact = contradicted(case, found)
-        val about = if (fact.topic.personal) fill(Texts.SUBJECT_OTHER.getValue(fact.topic), case, fact.person) else Texts.SUBJECT.getValue(fact.topic)
+        val about =
+            if (fact.topic.personal) {
+                fill(Texts.SUBJECT_OTHER.getValue(fact.topic), case, fact.person)
+            } else {
+                Texts.SUBJECT.getValue(fact.topic)
+            }
         return "${shows(case, found, fact)} Qui a parlé $about ?"
     }
 
@@ -145,7 +150,10 @@ object Explain {
         return element.reveals().first { it.sameSubject(claim) }
     }
 
-    private fun sky(s: Sky): String = "Le ciel : ${if (s.night) "nuit noire" else "plein jour"}, ${if (s.rain) "sous la pluie" else "temps sec"}."
+    private fun sky(s: Sky): String {
+        val light = if (s.night) "nuit noire" else "plein jour"
+        return "Le ciel : $light, ${if (s.rain) "sous la pluie" else "temps sec"}."
+    }
 
     private fun person(
         case: Case,

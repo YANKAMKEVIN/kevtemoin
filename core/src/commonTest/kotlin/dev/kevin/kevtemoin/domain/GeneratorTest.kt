@@ -128,7 +128,13 @@ class GeneratorTest {
             val names = Cast.names(3, rng)
             assertEquals(3, names.map { it.first.first() }.toSet().size)
         }
-        assertEquals(Cast.NAMES.size, Cast.NAMES.map { it.first }.toSet().size)
+        assertEquals(
+            Cast.NAMES.size,
+            Cast.NAMES
+                .map { it.first }
+                .toSet()
+                .size,
+        )
         assertEquals(listOf(1, 2, 3), shuffle(listOf(1, 2, 3), Mulberry32(1)).sorted())
     }
 

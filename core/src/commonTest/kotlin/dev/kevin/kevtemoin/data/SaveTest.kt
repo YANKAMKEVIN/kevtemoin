@@ -51,7 +51,7 @@ class SaveTest {
         val p =
             ProgressFormat.sanitize(
                 parse(
-                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"undos":-4},"daily":7,""" +
+                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"retries":-4},"daily":7,""" +
                         """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"writes":-1}""",
                 ),
             )
@@ -78,6 +78,7 @@ class SaveTest {
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
+        assertEquals(SavedRun(hints = 2), ProgressFormat.sanitize(parse("""{"run":{"hints":2}}""")).run)
     }
 
     @Test

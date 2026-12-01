@@ -69,13 +69,16 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf(::isMove) }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
-        return SavedRun(
-            moves = moves,
-            retries = Lenient.int(o["retries"], 0, MAX_COUNT, 0).toInt(),
-            hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
-        )
+        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf(::isMove) } ?: emptyList()
+        if (moves.size > MAX_MOVES) return null
+        // Des indices demandés sans geste joué comptent aussi : ils coûtent une étoile.
+        val run =
+            SavedRun(
+                moves = moves,
+                retries = Lenient.int(o["retries"], 0, MAX_COUNT, 0).toInt(),
+                hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
+            )
+        return run.takeIf { it != SavedRun() }
     }
 
     /** Un geste : un élément touché (0..63) ou une accusation (voir [Rules.ACCUSE]). */

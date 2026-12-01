@@ -107,11 +107,17 @@ class CaseScene(
                 listOf(Cue(now, CueKind.MISS))
             }
             is MoveResult.Solved -> {
-                result.state.found?.let { if (found != it) foundAt = now }
-                found = result.state.found ?: found
-                stampAt[result.witness] = now + timing.ringMs
-                settle(now + timing.ringMs + timing.stampMs)
-                listOf(Cue(now, CueKind.FOUND), Cue(now + timing.ringMs, CueKind.STAMP))
+                // Détail déjà entouré : le tampon tombe tout de suite. Sinon (un seul témoin), le
+                // cercle se trace d'abord.
+                val fresh = result.state.found != null && result.state.found != found
+                val stamp = if (fresh) now + timing.ringMs else now
+                if (fresh) {
+                    found = checkNotNull(result.state.found)
+                    foundAt = now
+                }
+                stampAt[result.witness] = stamp
+                settle(stamp + timing.stampMs)
+                listOfNotNull(Cue(now, CueKind.FOUND).takeIf { fresh }, Cue(stamp, CueKind.STAMP))
             }
             is MoveResult.Wrong -> {
                 shakeAt[result.witness] = now

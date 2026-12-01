@@ -88,7 +88,14 @@ object CaseGenerator {
                 .take(minOf(wanted, Layout.SLOTS))
                 .forEachIndexed { i, kind -> items += Catalog.make(kind, slots[i], night, rng) }
         }
-        val wet = if (rain) WET_IN_RAIN else if (p.quarter == Quarter.PORT) WET_AT_PORT else 0.0
+        val wet =
+            if (rain) {
+                WET_IN_RAIN
+            } else if (p.quarter == Quarter.PORT) {
+                WET_AT_PORT
+            } else {
+                0.0
+            }
         val spots = Layout.slots(Zone.PERSON, rng)
         for (w in 0 until p.witnesses) items += Cast.person(w, spots[w], wet, rng)
         if (p.passerby && p.witnesses < Layout.SLOTS) items += Cast.passerby(spots[p.witnesses], rng)

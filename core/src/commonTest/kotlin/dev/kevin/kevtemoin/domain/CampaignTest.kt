@@ -57,7 +57,11 @@ class CampaignTest {
 
     @Test
     fun `chaque nouveaute est le mensonge de l'affaire ou elle apparait, et jamais avant`() {
-        fun lieKind(n: Int): TopicKind = cases[n - 1].let { it.witnesses[checkNotNull(Verifier.solve(it)).liar].claim.topic.kind }
+        fun lieKind(n: Int): TopicKind =
+            cases[n - 1].let {
+                it.witnesses[checkNotNull(Verifier.solve(it)).liar]
+                    .claim.topic.kind
+            }
         assertEquals(TopicKind.COUNT, lieKind(Feature.COUNTING.level))
         assertEquals(TopicKind.PERSON, lieKind(Feature.PEOPLE.level))
         assertEquals(TopicKind.PERSON, lieKind(Feature.HEARSAY.level))
@@ -134,10 +138,11 @@ class CampaignTest {
 
     /** Empreinte lisible et identique sur toutes les plateformes (positions arrondies au dixième). */
     private fun signature(case: Case): String =
-        case.quarter.name + case.given + case.items.joinToString { item ->
-            val b = item.box
-            "${item::class.simpleName}${item.reveals()}@${(b.x * 10).roundToInt()},${(b.y * 10).roundToInt()}"
-        } + case.witnesses.joinToString { "${it.name}${it.claim}${it.variant}" }
+        case.quarter.name + case.given +
+            case.items.joinToString { item ->
+                val b = item.box
+                "${item::class.simpleName}${item.reveals()}@${(b.x * 10).roundToInt()},${(b.y * 10).roundToInt()}"
+            } + case.witnesses.joinToString { "${it.name}${it.claim}${it.variant}" }
 
     private companion object {
         const val DAYS = 120

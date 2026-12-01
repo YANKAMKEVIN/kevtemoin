@@ -39,7 +39,7 @@ class ChoisirGraines {
             offsets[number - 1] = chosen
             println("affaire $number : décalage $chosen, score ${Difficulty.score(case)} (cible $target), mensonge $previous")
         }
-        println(offsets.toList().chunked(PER_LINE).joinToString(",\n") { it.joinToString(", ") })
+        println(offsets.toList().chunked(PER_LINE).joinToString(",\n") { "\"" + it.joinToString(" ") + "\"" })
     }
 
     /** Sujet du mensonge ; le ciel (jour, nuit, pluie) compte pour un seul sujet. */

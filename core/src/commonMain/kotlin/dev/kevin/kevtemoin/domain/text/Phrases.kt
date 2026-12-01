@@ -28,7 +28,7 @@ object Phrases {
 
     private fun scene(f: Fact): List<String> =
         when (f.topic) {
-            Topic.HEURE -> listOf("Il était ${hour(f.value)} pile, j’ai regardé l’heure.", "Tout s’est passé vers ${hour(f.value)}, pas plus tard.")
+            Topic.HEURE -> hour(f.value).let { listOf("Il était $it pile, j’ai regardé l’heure.", "Tout s’est passé vers $it.") }
             Topic.POULETS -> count(f.value, "poulet").let { listOf("Il restait $it dans la cage.", "J’ai compté $it dans la cage.") }
             Topic.POISSONS -> count(f.value, "poisson").let { listOf("Il y avait $it dans la bassine.", "J’ai vu $it dans la bassine.") }
             Topic.BALLONS -> count(f.value, "ballon").let { listOf("Il y avait $it au mur.", "J’ai compté $it au mur.") }

@@ -184,7 +184,10 @@ class GameController(
                 }
                 is GameMode.Daily -> {
                     deps.recordDailyWin(mode.day)
-                    val streak = deps.observeProgress().value.daily.streak
+                    val streak =
+                        deps
+                            .observeProgress()
+                            .value.daily.streak
                     val title = ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES
                     Overlay.Won(stars, title, verdict, 0, -1, null, streak)
                 }

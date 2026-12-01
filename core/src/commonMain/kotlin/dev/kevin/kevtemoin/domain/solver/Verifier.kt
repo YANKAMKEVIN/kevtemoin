@@ -55,7 +55,10 @@ object Verifier {
         val reveals = case.items.flatMap { item -> item.reveals().map { it.topic to it.person } }
         return when {
             n !in 1..MAX_WITNESSES -> "De 1 à 3 témoins"
-            case.witnesses.map { it.initial }.distinct().size != n -> "Deux témoins ont la même initiale"
+            case.witnesses
+                .map { it.initial }
+                .distinct()
+                .size != n -> "Deux témoins ont la même initiale"
             case.items.count { it is Sky } != 1 -> "Il faut un ciel et un seul"
             (0 until n).any { w -> persons.count { it.witness == w } != 1 } -> "Chaque témoin doit être sur la photo"
             persons.any { it.witness != Facts.NOBODY && it.witness !in 0 until n } -> "Personne sans témoin"
