@@ -161,7 +161,7 @@ class GameController(
         val hint = session.hint() ?: return
         deps.feedback.hint()
         save()
-        mutable.update { it.copy(hint = hint, note = null) }
+        mutable.update { snapshot(it).copy(hint = hint, note = null) }
     }
 
     private fun won(liar: Int) {
@@ -257,6 +257,7 @@ class GameController(
             pointAt = if (teaching) session.solution.key else null,
             canRetry = session.canRetry,
             canRestart = session.moves.isNotEmpty() || session.hints > 0,
+            stars = session.stars(),
         )
     }
 

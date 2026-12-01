@@ -50,19 +50,19 @@ import dev.kevin.kevtemoin.resources.stars
 import dev.kevin.kevtemoin.resources.streak
 import dev.kevin.kevtemoin.ui.components.AppButton
 import dev.kevin.kevtemoin.ui.components.ButtonStyle
-import dev.kevin.kevtemoin.ui.components.GareIcons
 import dev.kevin.kevtemoin.ui.components.Mascot
 import dev.kevin.kevtemoin.ui.components.Mood
 import dev.kevin.kevtemoin.ui.components.OutlinedText
 import dev.kevin.kevtemoin.ui.components.ProgressPill
 import dev.kevin.kevtemoin.ui.components.RoundIconButton
 import dev.kevin.kevtemoin.ui.components.ScreenBackground
+import dev.kevin.kevtemoin.ui.components.TemoinIcons
 import dev.kevin.kevtemoin.ui.components.pulse
 import dev.kevin.kevtemoin.ui.text.stageName
 import dev.kevin.kevtemoin.ui.theme.Dimens
-import dev.kevin.kevtemoin.ui.theme.GareColors
-import dev.kevin.kevtemoin.ui.theme.GareTheme
 import dev.kevin.kevtemoin.ui.theme.Spacing
+import dev.kevin.kevtemoin.ui.theme.TemoinColors
+import dev.kevin.kevtemoin.ui.theme.TemoinTheme
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -74,8 +74,8 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain niveau. Autour : le titre,
- * Zémi, la gare en cours et le prochain coffre ; le départ du jour vient en second.
+ * L'accueil : un seul gros bouton, sous le pouce, qui lance la prochaine affaire. Autour : le titre,
+ * Zaïna, le quartier en cours et le prochain coffre ; l’affaire du jour vient en second.
  */
 @Composable
 fun HomeScreenContent(
@@ -95,10 +95,10 @@ fun HomeScreenContent(
                 ) {
                     OutlinedText(
                         stringResource(Res.string.app_title),
-                        GareTheme.type.display,
-                        GareColors.Ink,
+                        TemoinTheme.type.display,
+                        TemoinColors.Ink,
                         Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                        fill = Brush.verticalGradient(listOf(TemoinColors.White, TemoinColors.Gold)),
                         outlineWidth = Dimens.logoOutline,
                     )
                     Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
@@ -129,7 +129,7 @@ fun HomeScreenContent(
     }
 }
 
-/** Étoiles à gauche ; carnet de route et réglages à droite. */
+/** Étoiles à gauche ; carnet d’enquêtes et réglages à droite. */
 @Composable
 private fun TopRow(
     state: HomeUiState,
@@ -144,24 +144,24 @@ private fun TopRow(
         Row(
             Modifier
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(TemoinColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs)
                 .clearAndSetSemantics { contentDescription = starsLabel },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            Icon(GareIcons.Star, contentDescription = null, tint = GareColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = GareTheme.type.number)
+            Icon(TemoinIcons.Star, contentDescription = null, tint = TemoinColors.GoldDeep, modifier = Modifier.size(Dimens.star))
+            Text("${state.stars}", style = TemoinTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
             RoundIconButton(
-                GareIcons.Album,
+                TemoinIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
             RoundIconButton(
-                GareIcons.Settings,
+                TemoinIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
                 Modifier.testTag("reglages"),
@@ -170,7 +170,7 @@ private fun TopRow(
     }
 }
 
-/** Où en est la route : la gare en cours et le chemin jusqu'au prochain coffre. */
+/** Où en est la campagne : le quartier en cours et le chemin jusqu’au prochain coffre. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
@@ -181,17 +181,17 @@ private fun Journey(state: HomeUiState) {
         val beyond = state.level > Campaign.LEVELS
         Text(
             stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = GareTheme.type.heading,
+            style = TemoinTheme.type.heading,
             textAlign = TextAlign.Center,
         )
         if (!beyond) {
             ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = GareTheme.type.label)
+            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = TemoinTheme.type.label)
         }
     }
 }
 
-/** Le départ du jour : un casse-tête par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
+/** L’affaire du jour : une enquête par jour, qui fait grandir une série. Fermée tant que les règles s’apprennent. */
 @Composable
 private fun Daily(
     state: HomeUiState,
@@ -199,8 +199,8 @@ private fun Daily(
 ) {
     if (!state.dailyOpen) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkSoft, modifier = Modifier.size(Dimens.star))
-            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = GareTheme.type.label)
+            Icon(TemoinIcons.Lock, contentDescription = null, tint = TemoinColors.InkSoft, modifier = Modifier.size(Dimens.star))
+            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = TemoinTheme.type.label)
         }
         return
     }
@@ -212,9 +212,9 @@ private fun Daily(
         small = true,
     )
     if (state.streak > 0) {
-        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = GareTheme.type.label)
+        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = TemoinTheme.type.label)
     } else {
-        Text(stringResource(Res.string.home_daily_pitch), style = GareTheme.type.label)
+        Text(stringResource(Res.string.home_daily_pitch), style = TemoinTheme.type.label)
     }
 }
 

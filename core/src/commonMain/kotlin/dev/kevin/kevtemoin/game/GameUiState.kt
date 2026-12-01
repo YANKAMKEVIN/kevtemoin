@@ -77,6 +77,8 @@ data class GameUiState(
     val upcoming: Feature? = null,
     val canRetry: Boolean = false,
     val canRestart: Boolean = false,
+    /** Étoiles encore possibles si l'enquête se résout maintenant. */
+    val stars: Int = 3,
 )
 
 sealed interface GameEvent {

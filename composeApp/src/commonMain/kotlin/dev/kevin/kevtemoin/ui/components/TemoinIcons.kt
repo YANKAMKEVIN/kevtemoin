@@ -6,13 +6,12 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
-import dev.kevin.kevtemoin.ui.theme.GareColors
+import dev.kevin.kevtemoin.ui.theme.TemoinColors
 
 /** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
-object GareIcons {
+object TemoinIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6") }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
-    val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
     val Hint: ImageVector by lazy {
         stroke("indice", "M9 18h6", "M10 21h4", "M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.5A6 6 0 0012 3z")
     }
@@ -58,7 +57,7 @@ object GareIcons {
         paths.forEach {
             b.addPath(
                 pathData = addPathNodes(it),
-                stroke = SolidColor(GareColors.Ink),
+                stroke = SolidColor(TemoinColors.Ink),
                 strokeLineWidth = 2.4f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -73,6 +72,6 @@ object GareIcons {
     ): ImageVector =
         ImageVector
             .Builder(name, 24.dp, 24.dp, 24f, 24f)
-            .addPath(pathData = addPathNodes(path), fill = SolidColor(GareColors.White))
+            .addPath(pathData = addPathNodes(path), fill = SolidColor(TemoinColors.White))
             .build()
 }

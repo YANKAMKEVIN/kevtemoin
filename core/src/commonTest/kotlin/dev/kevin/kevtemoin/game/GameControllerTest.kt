@@ -146,6 +146,7 @@ class GameControllerTest {
                     ?.tone,
             )
             assertEquals(1, c.state.value.game.misses)
+            assertEquals(2, c.state.value.stars)
             assertTrue(c.state.value.canRestart)
             send(c, GameEvent.ItemTapped(answer.key))
             assertEquals(
@@ -194,12 +195,14 @@ class GameControllerTest {
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
+            assertEquals(3, c.state.value.stars)
             send(c, GameEvent.HintClicked)
             assertEquals(
                 HintStep.METHOD,
                 c.state.value.hint
                     ?.step,
             )
+            assertEquals(1, c.state.value.stars)
             send(c, GameEvent.HintClicked)
             assertEquals(
                 answer.key,
