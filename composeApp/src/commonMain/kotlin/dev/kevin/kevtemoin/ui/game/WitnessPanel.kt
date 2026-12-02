@@ -40,11 +40,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevtemoin.domain.model.Status
 import dev.kevin.kevtemoin.game.GameUiState
-import dev.kevin.kevtemoin.game.WitnessCard
 import dev.kevin.kevtemoin.resources.Res
 import dev.kevin.kevtemoin.resources.witness_accuse
 import dev.kevin.kevtemoin.resources.witness_cleared
 import dev.kevin.kevtemoin.resources.witness_liar
+import dev.kevin.kevtemoin.resources.witness_quote
 import dev.kevin.kevtemoin.resources.witness_says
 import dev.kevin.kevtemoin.resources.witness_state_cleared
 import dev.kevin.kevtemoin.resources.witness_state_liar
@@ -53,6 +53,8 @@ import dev.kevin.kevtemoin.scene.BadgeShape
 import dev.kevin.kevtemoin.scene.CaseScene
 import dev.kevin.kevtemoin.scene.badgeShape
 import dev.kevin.kevtemoin.ui.components.LocalUiFeedback
+import dev.kevin.kevtemoin.ui.text.letters
+import dev.kevin.kevtemoin.ui.text.lexicon
 import dev.kevin.kevtemoin.ui.theme.Dimens
 import dev.kevin.kevtemoin.ui.theme.Spacing
 import dev.kevin.kevtemoin.ui.theme.TemoinColors
@@ -72,13 +74,15 @@ fun WitnessPanel(
     modifier: Modifier = Modifier,
 ) {
     val ready = state.game.found != null && state.game.status == Status.PLAYING
+    val words = lexicon()
+    val initials = words.initials(state.witnesses.map { it.who })
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         state.witnesses.forEachIndexed { w, card ->
             val pose = scene.cardPose(w, frame)
             val wrong = state.game.status == Status.LOST && state.game.accused == w
             WitnessCardView(
                 w = w,
-                card = card,
+                said = Said(words.name(card.who), initials[w], words.render(card.claim)),
                 ready = ready,
                 liar = state.liar == w,
                 wrong = wrong,
@@ -94,7 +98,7 @@ fun WitnessPanel(
 @Composable
 private fun WitnessCardView(
     w: Int,
-    card: WitnessCard,
+    said: Said,
     ready: Boolean,
     liar: Boolean,
     wrong: Boolean,
@@ -104,7 +108,7 @@ private fun WitnessCardView(
 ) {
     val feedback = LocalUiFeedback.current
     val density = LocalDensity.current
-    val says = stringResource(Res.string.witness_says, card.name, card.claim)
+    val says = stringResource(Res.string.witness_says, said.name, said.claim)
     val status =
         when {
             liar -> stringResource(Res.string.witness_state_liar)
@@ -138,10 +142,15 @@ private fun WitnessCardView(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
-            WitnessBadge(w, card.initial, Dimens.badge)
+            WitnessBadge(w, said.initial, Dimens.badge)
             Column(Modifier.weight(1f).clearAndSetSemantics {}) {
-                Text(card.name, style = TemoinTheme.type.bodyStrong)
-                Text("« ${card.claim} »", style = TemoinTheme.type.body, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(said.name, style = TemoinTheme.type.bodyStrong)
+                Text(
+                    stringResource(Res.string.witness_quote, said.claim),
+                    style = TemoinTheme.type.body,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             when {
                 wrong -> Tag(stringResource(Res.string.witness_cleared), TemoinColors.CreamDeep, TemoinColors.Ink)
@@ -192,7 +201,7 @@ private fun Tag(
 @Composable
 fun WitnessBadge(
     w: Int,
-    initial: Char,
+    initial: String,
     size: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -224,9 +233,18 @@ fun WitnessBadge(
                 }
             }
         }
-        Text("$initial", style = TemoinTheme.type.heading.copy(color = TemoinColors.badgeGlyph(w), fontWeight = FontWeight.Bold))
+        // Plusieurs lettres (« Ко », « Ку ») : un cran plus petit pour tenir dans le badge.
+        val type = if (letters(initial) > 1) TemoinTheme.type.label else TemoinTheme.type.heading
+        Text(initial, style = type.copy(color = TemoinColors.badgeGlyph(w), fontWeight = FontWeight.Bold), maxLines = 1)
     }
 }
+
+/** Une carte de témoin mise en mots : prénom, badge et phrase dans la langue affichée. */
+private class Said(
+    val name: String,
+    val initial: String,
+    val claim: String,
+)
 
 private const val STAMP_FROM = 1.8f
 private const val STAMP_TILT = -12f

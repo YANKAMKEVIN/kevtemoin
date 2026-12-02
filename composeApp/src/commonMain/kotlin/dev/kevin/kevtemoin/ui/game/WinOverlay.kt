@@ -60,6 +60,7 @@ import dev.kevin.kevtemoin.ui.components.Panel
 import dev.kevin.kevtemoin.ui.components.ProgressPill
 import dev.kevin.kevtemoin.ui.components.TemoinIcons
 import dev.kevin.kevtemoin.ui.text.label
+import dev.kevin.kevtemoin.ui.text.lexicon
 import dev.kevin.kevtemoin.ui.text.stageName
 import dev.kevin.kevtemoin.ui.text.victoryTitle
 import dev.kevin.kevtemoin.ui.theme.Dimens
@@ -188,7 +189,7 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
     Text(
-        overlay.verdict,
+        lexicon().render(overlay.verdict),
         style = TemoinTheme.type.body,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().testTag("verdict"),

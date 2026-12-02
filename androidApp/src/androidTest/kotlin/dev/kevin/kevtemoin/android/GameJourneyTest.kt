@@ -17,6 +17,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevtemoin.domain.campaign.Campaign
 import dev.kevin.kevtemoin.domain.solver.Verdict
 import dev.kevin.kevtemoin.domain.solver.Verifier
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -48,6 +51,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // La machine de test est en anglais : on joue en français, la langue des textes cherchés.
+        LanguagePreference(AndroidStore(context, "kevtemoin")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }

@@ -11,7 +11,9 @@ import dev.kevin.kevtemoin.domain.model.Quarter
 import dev.kevin.kevtemoin.domain.model.TopicKind
 import dev.kevin.kevtemoin.domain.solver.Verdict
 import dev.kevin.kevtemoin.domain.solver.Verifier
-import dev.kevin.kevtemoin.domain.text.Phrases
+import dev.kevin.kevtemoin.domain.text.Explain
+import dev.kevin.kevtemoin.domain.text.lexicon.Lexicons
+import dev.kevin.kit.i18n.AppLanguage
 import dev.kevin.kit.save.fnv1a
 import kotlin.math.roundToInt
 import kotlin.test.Test
@@ -129,7 +131,7 @@ class CampaignTest {
     fun `toutes les phrases de la campagne se lisent`() {
         cases.forEach { case ->
             case.witnesses.indices.forEach { w ->
-                val text = Phrases.claim(case, w)
+                val text = Lexicons.of(AppLanguage.FRENCH).render(Explain.claim(case, w))
                 assertFalse(text.contains('[') || text.contains('%'), text)
                 assertTrue(text.last() in ".!", text)
             }

@@ -14,12 +14,15 @@ import dev.kevin.kevtemoin.domain.session.HintStep
 import dev.kevin.kevtemoin.domain.session.SavedRun
 import dev.kevin.kevtemoin.domain.solver.Verifier
 import dev.kevin.kevtemoin.domain.text.Explain
+import dev.kevin.kevtemoin.domain.text.Line
+import dev.kevin.kevtemoin.domain.text.lexicon.Lexicons
 import dev.kevin.kevtemoin.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevtemoin.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevtemoin.domain.usecase.RecordWinUseCase
 import dev.kevin.kevtemoin.domain.usecase.SaveDailyRunUseCase
 import dev.kevin.kevtemoin.domain.usecase.SaveRunUseCase
 import dev.kevin.kevtemoin.scene.Timing
+import dev.kevin.kit.i18n.AppLanguage
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -113,14 +116,14 @@ class GameControllerTest {
                 "Awa",
                 c.state.value.witnesses
                     .single()
-                    .name,
+                    .who.name,
             )
             send(c, GameEvent.ItemTapped(key))
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(9, won.toChest)
             assertEquals(-1, won.chest)
-            assertTrue(won.verdict.startsWith("Awa a menti."))
+            assertTrue(Lexicons.of(AppLanguage.FRENCH).render(won.verdict).startsWith("Awa a menti."))
             assertEquals(0, c.state.value.liar)
             assertNull(c.state.value.pointAt)
             assertEquals(2, repo.progress.value.level)
@@ -135,9 +138,9 @@ class GameControllerTest {
             val c = controller(GameMode.Route(3), repo)
             send(c, GameEvent.WitnessTapped(answer.liar))
             assertEquals(
-                Explain.NEED_DETAIL,
+                Line.NeedDetail,
                 c.state.value.note
-                    ?.text,
+                    ?.line,
             )
             send(c, GameEvent.ItemTapped(beside))
             assertEquals(

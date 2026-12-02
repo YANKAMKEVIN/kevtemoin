@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Qui\nment ?</string>
+    <string name="app_title" translatable="false">Qui\nment ?</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -45,6 +45,7 @@
 
     <!-- Témoins -->
     <string name="witness_says">%1$s dit : %2$s</string>
+    <string name="witness_quote">« %1$s »</string>
     <string name="witness_accuse">Accuser</string>
     <string name="witness_liar">MENTEUR</string>
     <string name="witness_cleared">Disait vrai</string>
@@ -136,4 +137,6 @@
         <item quantity="one">Et %1$d affaire résolue au-delà de la campagne.</item>
         <item quantity="other">Et %1$d affaires résolues au-delà de la campagne.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

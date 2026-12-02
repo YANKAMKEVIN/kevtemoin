@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o caso %1$d</string>
+    <string name="home_daily_locked">Caso do dia a partir do caso %1$d</string>
+    <string name="home_daily_done">Caso do dia resolvido</string>
+    <string name="home_daily_pitch">Um caso por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d caso</item>
+        <item quantity="other">Baú em %1$d casos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">O Grande Mercado</string>
+    <string name="stage_1">O Cruzamento</string>
+    <string name="stage_2">O Pátio do casamento</string>
+    <string name="stage_3">A Escola</string>
+    <string name="stage_4">O Porto de pesca</string>
+    <string name="stage_5">O Bairro à noite</string>
+
+    <!-- Partie -->
+    <string name="game_level">Caso %1$d</string>
+    <string name="game_daily">Caso do dia</string>
+    <string name="game_hard">Caso difícil</string>
+    <string name="game_beyond">Além da campanha</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_photo">A foto da cena</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ainda dá para ganhar %1$d estrela</item>
+        <item quantity="other">Ainda dá para ganhar %1$d estrelas</item>
+    </plurals>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s diz: %2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">Acusar</string>
+    <string name="witness_liar">MENTIROSO</string>
+    <string name="witness_cleared">Dizia a verdade</string>
+    <string name="witness_state_liar">desmascarado, mentiu</string>
+    <string name="witness_state_cleared">acusado por engano</string>
+    <string name="witness_state_ready">toque para acusar</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">O céu</string>
+    <string name="item_clock">O relógio</string>
+    <string name="item_shop">A loja</string>
+    <string name="item_window">O vidro</string>
+    <string name="item_lamp">O lampião</string>
+    <string name="item_balloons">Os balões</string>
+    <string name="item_tea">A bandeja de chá</string>
+    <string name="item_cage">A gaiola de galinhas</string>
+    <string name="item_fish">A bacia de peixes</string>
+    <string name="item_moto">A moto</string>
+    <string name="item_goat">A cabra</string>
+    <string name="item_passerby">Um passante</string>
+    <string name="item_found">o detalhe que não bate</string>
+    <string name="item_hinted">na lupa</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Uma frase não bate com a foto. Toque no detalhe que a desmente.</string>
+    <string name="lesson_accuse">O detalhe circulado desmente uma frase. Toque na testemunha que mente.</string>
+    <string name="lesson_find">Primeiro encontre o detalhe que não bate, depois toque na testemunha que mente.</string>
+    <string name="lesson_hint">Empacou? A dica explica como procurar, sem jogar por você.</string>
+    <string name="upcoming">Caso %1$d: %2$s</string>
+    <string name="feature_counting">as quantidades para contar</string>
+    <string name="feature_people">as testemunhas que falam de si mesmas</string>
+    <string name="feature_hearsay">as testemunhas que falam dos outros</string>
+    <string name="feature_passerby">os passantes que confundem as pistas</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua investigação fica salva, lance por lance.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Desmascarado!</string>
+    <string name="win_title_1">Caso encerrado!</string>
+    <string name="win_title_2">Bem visto!</string>
+    <string name="win_title_3">Olho de águia!</string>
+    <string name="win_title_4">Pego no flagra!</string>
+    <string name="win_title_5">Investigação concluída!</string>
+    <string name="win_title_6">A verdade aparece!</string>
+    <string name="win_title_7">Que faro!</string>
+    <string name="win_praise_3">Sem ajuda nem erro: trabalho de inspetora.</string>
+    <string name="win_praise_2">Sem nenhuma dica: muito bem.</string>
+    <string name="win_praise_1">Caso resolvido, com uma ajudinha.</string>
+    <string name="win_chest_open">Baú aberto! O carimbo “%1$s” entra no seu caderno.</string>
+    <string name="win_unlock">No próximo caso: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Não era o mentiroso!</string>
+    <string name="lost_retry">Acusar outra pessoa</string>
+    <string name="lost_restart">Recomeçar o caso</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Leia os depoimentos: só uma testemunha mente, e a foto prova isso.</string>
+    <string name="how_2">Toque na foto o detalhe que desmente uma frase: ele ganha um círculo dourado.</string>
+    <string name="how_3">Depois toque na testemunha que mente. Um erro custa uma estrela, nunca a partida.</string>
+    <string name="how_4">A dica explica como procurar. É grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não tem anúncio obrigatório, nem vidas, nem espera, nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">Caderno de casos</string>
+    <string name="album_progress">%1$d / %2$d casos</string>
+    <string name="album_locked">Abre no caso %1$d</string>
+    <string name="album_stamp_done">Carimbo conquistado</string>
+    <string name="album_stamp_todo">Carimbo a conquistar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d caso resolvido além da campanha.</item>
+        <item quantity="other">E %1$d casos resolvidos além da campanha.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do celular</string>
+</resources>

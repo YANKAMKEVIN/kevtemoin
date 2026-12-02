@@ -53,6 +53,8 @@ import dev.kevin.kevtemoin.ui.scene.drawPerson
 import dev.kevin.kevtemoin.ui.scene.drawProp
 import dev.kevin.kevtemoin.ui.scene.drawSky
 import dev.kevin.kevtemoin.ui.text.label
+import dev.kevin.kevtemoin.ui.text.letters
+import dev.kevin.kevtemoin.ui.text.lexicon
 import dev.kevin.kevtemoin.ui.theme.Dimens
 import dev.kevin.kevtemoin.ui.theme.TemoinColors
 import dev.kevin.kevtemoin.ui.theme.TemoinTheme
@@ -80,16 +82,19 @@ fun SceneView(
     val initialStyle = TemoinTheme.type.label.copy(fontWeight = FontWeight.ExtraBold)
     val photo = stringResource(Res.string.game_photo)
     val focus = state.hint?.focus
+    val words = lexicon()
+    val initials = words.initials(state.witnesses.map { it.who })
+    val names = state.witnesses.map { words.name(it.who) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val width = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
         val g = remember(width, height) { SceneGeometry(width, height) }
         Canvas(Modifier.fillMaxSize().testTag("photo").semantics { contentDescription = photo }) {
-            drawCase(g, case, scene, frame, Marks(focus, measurer, initialStyle))
+            drawCase(g, case, scene, frame, Marks(focus, measurer, initialStyle, initials))
         }
         case.items.forEachIndexed { i, item ->
-            DetailTarget(i, item, case, g, found = state.game.found == i, hinted = focus == i, onTap = onTap)
+            DetailTarget(i, item, names, g, found = state.game.found == i, hinted = focus == i, onTap = onTap)
         }
         val pointed = state.pointAt
         if (pointed != null) {
@@ -116,6 +121,8 @@ private class Marks(
     val focus: Int?,
     val measurer: TextMeasurer,
     val initialStyle: TextStyle,
+    /** Ce qu'on écrit sur le badge de chaque témoin, dans l'écriture de la langue affichée. */
+    val initials: List<String>,
 )
 
 /** Cible tactile d'un élément : toute sa place sur la photo. */
@@ -123,7 +130,7 @@ private class Marks(
 private fun DetailTarget(
     index: Int,
     item: Item,
-    case: Case,
+    names: List<String>,
     g: SceneGeometry,
     found: Boolean,
     hinted: Boolean,
@@ -131,7 +138,7 @@ private fun DetailTarget(
 ) {
     val density = LocalDensity.current
     val r = g.rect(item.box)
-    val name = item.label?.let { stringResource(it) } ?: case.witnesses[(item as Person).witness].name
+    val name = item.label?.let { stringResource(it) } ?: names[(item as Person).witness]
     val status =
         when {
             found -> stringResource(Res.string.item_found)
@@ -178,7 +185,7 @@ private fun DrawScope.drawCase(
                 }) {
                     val p = Pen(this, g)
                     if (item is Person) p.drawPerson(item) else p.drawProp(item)
-                    if (item is Person && item.witness >= 0) badge(p, case, item, marks)
+                    if (item is Person && item.witness >= 0) badge(p, item, marks)
                 }
             }
         }
@@ -204,7 +211,6 @@ private fun DrawScope.drawCase(
 /** Le badge du témoin au-dessus de son épaule : forme, couleur et initiale, comme sur sa carte. */
 private fun DrawScope.badge(
     pen: Pen,
-    case: Case,
     p: Person,
     marks: Marks,
 ) {
@@ -212,7 +218,9 @@ private fun DrawScope.badge(
     val cy = p.box.top + BADGE_DY
     pen.drawBadge(p.witness, cx, cy, BADGE_R)
     val style = marks.initialStyle.copy(color = TemoinColors.badgeGlyph(p.witness), fontSize = (BADGE_R * 1.5f * pen.unit).toSp())
-    val text = marks.measurer.measure(case.witnesses[p.witness].initial.toString(), style)
+    val label = marks.initials[p.witness]
+    val fit = 1f / letters(label).coerceAtLeast(1)
+    val text = marks.measurer.measure(label, if (fit < 1f) style.copy(fontSize = style.fontSize * (fit * BADGE_FIT)) else style)
     val c = pen.at(cx, cy)
     drawText(text, topLeft = Offset(c.x - text.size.width / 2f, c.y - text.size.height / 2f))
 }
@@ -269,6 +277,9 @@ private const val RAIN_ALPHA = 0.5f
 private const val BADGE_DX = 5.2f
 private const val BADGE_DY = 3.4f
 private const val BADGE_R = 2.8f
+
+/** Un badge de plusieurs lettres (« Ко », « Ку ») rétrécit pour tenir dans son rond. */
+private const val BADGE_FIT = 1.3f
 private const val RING_PAD = 4f
 private const val RING_WIDTH = 1.1f
 private const val RING_EDGE = 1.8f

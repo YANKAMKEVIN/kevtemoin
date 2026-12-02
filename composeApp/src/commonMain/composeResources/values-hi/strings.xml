@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">केस %1$d जारी रखें</string>
+    <string name="home_daily_locked">आज का केस, केस %1$d के बाद से</string>
+    <string name="home_daily_done">आज का केस सुलझ गया</string>
+    <string name="home_daily_pitch">रोज़ एक केस, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d केस बाद संदूक</item>
+        <item quantity="other">%1$d केस बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">बड़ा बाज़ार</string>
+    <string name="stage_1">चौराहा</string>
+    <string name="stage_2">शादी वाला आँगन</string>
+    <string name="stage_3">स्कूल</string>
+    <string name="stage_4">मछुआरों का बंदरगाह</string>
+    <string name="stage_5">रात में मोहल्ला</string>
+
+    <!-- Partie -->
+    <string name="game_level">केस %1$d</string>
+    <string name="game_daily">आज का केस</string>
+    <string name="game_hard">कठिन केस</string>
+    <string name="game_beyond">अभियान के बाहर</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_photo">घटनास्थल की फ़ोटो</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">अभी भी %1$d सितारा मिल सकता है</item>
+        <item quantity="other">अभी भी %1$d सितारे मिल सकते हैं</item>
+    </plurals>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर से खेलें</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s का बयान: %2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">आरोप लगाओ</string>
+    <string name="witness_liar">झूठा</string>
+    <string name="witness_cleared">निर्दोष</string>
+    <string name="witness_state_liar">पर्दाफ़ाश: बयान झूठा था</string>
+    <string name="witness_state_cleared">ग़लत आरोप लगा</string>
+    <string name="witness_state_ready">आरोप लगाने के लिए छुओ</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">आसमान</string>
+    <string name="item_clock">घड़ी</string>
+    <string name="item_shop">दुकान</string>
+    <string name="item_window">शीशा</string>
+    <string name="item_lamp">लैंप</string>
+    <string name="item_balloons">गुब्बारे</string>
+    <string name="item_tea">चाय की ट्रे</string>
+    <string name="item_cage">मुर्गियों का पिंजरा</string>
+    <string name="item_fish">मछलियों का टब</string>
+    <string name="item_moto">मोटरसाइकिल</string>
+    <string name="item_goat">बकरी</string>
+    <string name="item_passerby">एक राहगीर</string>
+    <string name="item_found">वह सुराग जो मेल नहीं खाता</string>
+    <string name="item_hinted">आवर्धक शीशे में</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">एक बयान फ़ोटो से मेल नहीं खाता। वह सुराग छुओ जो उसे झुठलाता है।</string>
+    <string name="lesson_accuse">घेरे में दिखा सुराग एक बयान को झुठलाता है। झूठ बोलने वाले गवाह को छुओ।</string>
+    <string name="lesson_find">पहले वह सुराग ढूँढो जो मेल नहीं खाता, फिर झूठ बोलने वाले गवाह को छुओ।</string>
+    <string name="lesson_hint">अटक गए? संकेत बताता है कि कैसे ढूँढें, तुम्हारी जगह खेलता नहीं।</string>
+    <string name="upcoming">केस %1$d: %2$s</string>
+    <string name="feature_counting">गिनने वाली चीज़ें</string>
+    <string name="feature_people">अपने बारे में बोलने वाले गवाह</string>
+    <string name="feature_hearsay">दूसरों के बारे में बोलने वाले गवाह</string>
+    <string name="feature_passerby">सुराग उलझाने वाले राहगीर</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">तुम्हारी जाँच हर कदम के साथ सहेजी गई है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">पर्दाफ़ाश!</string>
+    <string name="win_title_1">केस बंद!</string>
+    <string name="win_title_2">क्या नज़र है!</string>
+    <string name="win_title_3">बाज़ जैसी आँख!</string>
+    <string name="win_title_4">रंगे हाथों पकड़ा!</string>
+    <string name="win_title_5">जाँच पूरी!</string>
+    <string name="win_title_6">सच सामने आ गया!</string>
+    <string name="win_title_7">क्या सूझ-बूझ है!</string>
+    <string name="win_praise_3">बिना मदद, बिना गलती: असली इंस्पेक्टर वाला काम।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: शाबाश।</string>
+    <string name="win_praise_1">केस सुलझ गया, थोड़ी मदद के साथ।</string>
+    <string name="win_chest_open">संदूक खुल गया! “%1$s” की मुहर तुम्हारी डायरी में जुड़ गई।</string>
+    <string name="win_unlock">अगले केस में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_title">यह झूठा नहीं था!</string>
+    <string name="lost_retry">किसी और पर आरोप लगाओ</string>
+    <string name="lost_restart">केस फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">बयान पढ़ो: सिर्फ़ एक गवाह झूठ बोल रहा है, और फ़ोटो इसे साबित करती है।</string>
+    <string name="how_2">फ़ोटो में वह सुराग छुओ जो किसी बयान को झुठलाता है: उस पर सुनहरा घेरा बन जाता है।</string>
+    <string name="how_3">फिर झूठ बोलने वाले गवाह को छुओ। गलती से एक सितारा जाता है, खेल कभी नहीं।</string>
+    <string name="how_4">संकेत बताता है कि कैसे ढूँढें। यह मुफ़्त है और असीमित।</string>
+    <string name="settings_fair">यहाँ कोई ज़बरदस्ती का विज्ञापन नहीं, कोई जान नहीं, कोई इंतज़ार नहीं, कोई खाता नहीं। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुओ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">केस डायरी</string>
+    <string name="album_progress">%1$d / %2$d केस</string>
+    <string name="album_locked">केस %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और अभियान के बाहर %1$d केस सुलझाया।</item>
+        <item quantity="other">और अभियान के बाहर %1$d केस सुलझाए।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

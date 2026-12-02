@@ -32,6 +32,7 @@ import dev.kevin.kevtemoin.resources.Res
 import dev.kevin.kevtemoin.resources.upcoming
 import dev.kevin.kevtemoin.ui.components.TemoinIcons
 import dev.kevin.kevtemoin.ui.text.label
+import dev.kevin.kevtemoin.ui.text.lexicon
 import dev.kevin.kevtemoin.ui.text.text
 import dev.kevin.kevtemoin.ui.theme.Dimens
 import dev.kevin.kevtemoin.ui.theme.Spacing
@@ -98,13 +99,14 @@ private fun messageFor(state: GameUiState): Message? {
     val note = state.note
     val lesson = state.lesson
     val upcoming = state.upcoming
+    val words = lexicon()
     return when {
-        hint != null -> Message(hint.text, TemoinColors.Gold, TemoinIcons.Hint, dismiss = true)
+        hint != null -> Message(words.render(hint.line), TemoinColors.Gold, TemoinIcons.Hint, dismiss = true)
         note != null ->
             when (note.tone) {
-                Tone.GOOD -> Message(note.text, TemoinColors.Gold, TemoinIcons.Check)
-                Tone.WARN -> Message(note.text, TemoinColors.Danger, null)
-                Tone.INFO -> Message(note.text, TemoinColors.Line, null)
+                Tone.GOOD -> Message(words.render(note.line), TemoinColors.Gold, TemoinIcons.Check)
+                Tone.WARN -> Message(words.render(note.line), TemoinColors.Danger, null)
+                Tone.INFO -> Message(words.render(note.line), TemoinColors.Line, null)
             }
         lesson != null -> Message(stringResource(lesson.text), TemoinColors.Gold, null)
         upcoming != null ->
