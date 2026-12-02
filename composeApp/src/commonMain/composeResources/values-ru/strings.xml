@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить дело %1$d</string>
+    <string name="home_daily_locked">Дело дня откроется с дела %1$d</string>
+    <string name="home_daily_done">Дело дня раскрыто</string>
+    <string name="home_daily_pitch">Одно дело в день, одинаковое для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d дело</item>
+        <item quantity="few">Сундук через %1$d дела</item>
+        <item quantity="many">Сундук через %1$d дел</item>
+        <item quantity="other">Сундук через %1$d дела</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">Большой рынок</string>
+    <string name="stage_1">Перекрёсток</string>
+    <string name="stage_2">Свадебный двор</string>
+    <string name="stage_3">Школа</string>
+    <string name="stage_4">Рыбацкий порт</string>
+    <string name="stage_5">Квартал ночью</string>
+
+    <!-- Partie -->
+    <string name="game_level">Дело %1$d</string>
+    <string name="game_daily">Дело дня</string>
+    <string name="game_hard">Трудное дело</string>
+    <string name="game_beyond">Вне кампании</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_photo">Фото места происшествия</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ещё можно получить %1$d звезду</item>
+        <item quantity="few">Ещё можно получить %1$d звезды</item>
+        <item quantity="many">Ещё можно получить %1$d звёзд</item>
+        <item quantity="other">Ещё можно получить %1$d звезды</item>
+    </plurals>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s говорит: %2$s</string>
+    <string name="witness_quote">«%1$s»</string>
+    <string name="witness_accuse">Обвинить</string>
+    <string name="witness_liar">ЛЖЕЦ</string>
+    <string name="witness_cleared">Говорил правду</string>
+    <string name="witness_state_liar">разоблачён, солгал</string>
+    <string name="witness_state_cleared">обвинён по ошибке</string>
+    <string name="witness_state_ready">коснись, чтобы обвинить</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">Небо</string>
+    <string name="item_clock">Часы</string>
+    <string name="item_shop">Лавка</string>
+    <string name="item_window">Стекло</string>
+    <string name="item_lamp">Фонарь</string>
+    <string name="item_balloons">Шарики</string>
+    <string name="item_tea">Поднос с чаем</string>
+    <string name="item_cage">Клетка с курами</string>
+    <string name="item_fish">Таз с рыбой</string>
+    <string name="item_moto">Мотоцикл</string>
+    <string name="item_goat">Коза</string>
+    <string name="item_passerby">Прохожий</string>
+    <string name="item_found">деталь, которая не сходится</string>
+    <string name="item_hinted">под лупой</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Одна фраза не сходится с фото. Коснись детали, которая её опровергает.</string>
+    <string name="lesson_accuse">Обведённая деталь опровергает одну фразу. Коснись свидетеля, который врёт.</string>
+    <string name="lesson_find">Сначала найди деталь, которая не сходится, потом коснись свидетеля, который врёт.</string>
+    <string name="lesson_hint">Застрял? Подсказка объяснит, как искать, но играть за тебя не будет.</string>
+    <string name="upcoming">Дело %1$d: %2$s</string>
+    <string name="feature_counting">количества, которые надо пересчитать</string>
+    <string name="feature_people">свидетели, которые говорят о себе</string>
+    <string name="feature_hearsay">свидетели, которые говорят о других</string>
+    <string name="feature_passerby">прохожие, которые путают следы</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Расследование сохранено, ход за ходом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать сначала</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Разоблачён!</string>
+    <string name="win_title_1">Дело закрыто!</string>
+    <string name="win_title_2">Зоркий глаз!</string>
+    <string name="win_title_3">Глаз как у рыси!</string>
+    <string name="win_title_4">Пойман с поличным!</string>
+    <string name="win_title_5">Расследование завершено!</string>
+    <string name="win_title_6">Правда всплыла!</string>
+    <string name="win_title_7">Вот это чутьё!</string>
+    <string name="win_praise_3">Без помощи и без ошибок: настоящая работа инспектора.</string>
+    <string name="win_praise_2">Ни одной подсказки: отлично сыграно.</string>
+    <string name="win_praise_1">Дело раскрыто, с небольшой помощью.</string>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» добавлен в твой блокнот.</string>
+    <string name="win_unlock">В следующем деле: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Это был не лжец!</string>
+    <string name="lost_retry">Обвинить другого</string>
+    <string name="lost_restart">Начать дело заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Прочитай показания: лжёт только один свидетель, и фото это доказывает.</string>
+    <string name="how_2">Коснись на фото детали, которая опровергает фразу: она обведётся золотом.</string>
+    <string name="how_3">Потом коснись свидетеля, который врёт. Ошибка стоит звезды, но никогда не всей игры.</string>
+    <string name="how_4">Подсказка объясняет, как искать. Она бесплатна и без ограничений.</string>
+    <string name="settings_fair">Никакой навязчивой рекламы, жизней, ожидания и аккаунтов. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">Блокнот дел</string>
+    <string name="album_progress">%1$d / %2$d дел</string>
+    <string name="album_locked">Откроется на деле %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё не получен</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d дело раскрыто вне кампании.</item>
+        <item quantity="few">И ещё %1$d дела раскрыто вне кампании.</item>
+        <item quantity="many">И ещё %1$d дел раскрыто вне кампании.</item>
+        <item quantity="other">И ещё %1$d дела раскрыто вне кампании.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

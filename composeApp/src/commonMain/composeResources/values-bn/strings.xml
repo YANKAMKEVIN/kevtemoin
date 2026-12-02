@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যাও</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">কেস %1$d আবার শুরু করো</string>
+    <string name="home_daily_locked">আজকের কেস খুলবে কেস %1$d থেকে</string>
+    <string name="home_daily_done">আজকের কেসের সমাধান হয়েছে</string>
+    <string name="home_daily_pitch">রোজ একটা কেস, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি কেস পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি কেস পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">বড় বাজার</string>
+    <string name="stage_1">চৌরাস্তা</string>
+    <string name="stage_2">বিয়েবাড়ির উঠোন</string>
+    <string name="stage_3">স্কুল</string>
+    <string name="stage_4">জেলেদের বন্দর</string>
+    <string name="stage_5">রাতের পাড়া</string>
+
+    <!-- Partie -->
+    <string name="game_level">কেস %1$d</string>
+    <string name="game_daily">আজকের কেস</string>
+    <string name="game_hard">কঠিন কেস</string>
+    <string name="game_beyond">অভিযানের বাইরে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_photo">ঘটনাস্থলের ছবি</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">এখনও %1$dটি তারা পাওয়া সম্ভব</item>
+        <item quantity="other">এখনও %1$dটি তারা পাওয়া সম্ভব</item>
+    </plurals>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">আবার খেলো</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s বলছে: %2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">অভিযুক্ত করো</string>
+    <string name="witness_liar">মিথ্যুক</string>
+    <string name="witness_cleared">সত্যি বলছিল</string>
+    <string name="witness_state_liar">ধরা পড়েছে, মিথ্যা বলেছে</string>
+    <string name="witness_state_cleared">ভুল করে অভিযুক্ত</string>
+    <string name="witness_state_ready">অভিযুক্ত করতে ছোঁও</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">আকাশ</string>
+    <string name="item_clock">ঘড়ি</string>
+    <string name="item_shop">দোকান</string>
+    <string name="item_window">কাচ</string>
+    <string name="item_lamp">বাতি</string>
+    <string name="item_balloons">বেলুনগুলো</string>
+    <string name="item_tea">চায়ের ট্রে</string>
+    <string name="item_cage">মুরগির খাঁচা</string>
+    <string name="item_fish">মাছের গামলা</string>
+    <string name="item_moto">মোটরসাইকেল</string>
+    <string name="item_goat">ছাগল</string>
+    <string name="item_passerby">একজন পথচারী</string>
+    <string name="item_found">যে সূত্রটা মিলছে না</string>
+    <string name="item_hinted">আতশকাচের নিচে</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">একটা কথা ছবির সঙ্গে মিলছে না। যে সূত্রটা তাকে মিথ্যা প্রমাণ করে সেটা ছোঁও।</string>
+    <string name="lesson_accuse">ঘেরা সূত্রটা একটা কথাকে মিথ্যা প্রমাণ করে। যে সাক্ষী মিথ্যা বলছে তাকে ছোঁও।</string>
+    <string name="lesson_find">আগে যে সূত্রটা মিলছে না সেটা খুঁজে বের করো, তারপর মিথ্যুক সাক্ষীকে ছোঁও।</string>
+    <string name="lesson_hint">আটকে গেছ? সংকেত বলে দেয় কীভাবে খুঁজতে হবে, তোমার হয়ে খেলে না।</string>
+    <string name="upcoming">কেস %1$d: %2$s</string>
+    <string name="feature_counting">গুনতে হবে এমন জিনিস</string>
+    <string name="feature_people">নিজের কথা বলা সাক্ষী</string>
+    <string name="feature_hearsay">অন্যদের কথা বলা সাক্ষী</string>
+    <string name="feature_passerby">সূত্র গুলিয়ে দেওয়া পথচারী</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">তোমার তদন্ত প্রতিটা চাল সহ সংরক্ষিত আছে।</string>
+    <string name="pause_resume">চালিয়ে যাও</string>
+    <string name="pause_restart">আবার শুরু করো</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">মুখোশ খুলে গেল!</string>
+    <string name="win_title_1">কেস বন্ধ!</string>
+    <string name="win_title_2">দারুণ চোখ!</string>
+    <string name="win_title_3">বাজপাখির চোখ!</string>
+    <string name="win_title_4">হাতেনাতে ধরা!</string>
+    <string name="win_title_5">তদন্ত শেষ!</string>
+    <string name="win_title_6">সত্যি বেরিয়ে এল!</string>
+    <string name="win_title_7">কী বুদ্ধি!</string>
+    <string name="win_praise_3">কোনো সাহায্য বা ভুল ছাড়াই: খাঁটি ইন্সপেক্টরের কাজ।</string>
+    <string name="win_praise_2">একটাও সংকেত ছাড়া: দারুণ খেলেছ।</string>
+    <string name="win_praise_1">কেসের সমাধান হলো, একটু সাহায্য নিয়ে।</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিলমোহর তোমার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের কেসে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলো</string>
+
+    <!-- Échec -->
+    <string name="lost_title">এ মিথ্যুক ছিল না!</string>
+    <string name="lost_retry">অন্য কাউকে অভিযুক্ত করো</string>
+    <string name="lost_restart">কেসটা আবার শুরু করো</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">সাক্ষ্যগুলো পড়ো: শুধু একজন সাক্ষী মিথ্যা বলছে, আর ছবিই তা প্রমাণ করে।</string>
+    <string name="how_2">ছবিতে যে সূত্রটা কোনো কথাকে মিথ্যা প্রমাণ করে সেটা ছোঁও: তার চারপাশে সোনালি বৃত্ত আঁকা হবে।</string>
+    <string name="how_3">তারপর মিথ্যুক সাক্ষীকে ছোঁও। ভুল করলে একটা তারা যায়, খেলা কখনো নয়।</string>
+    <string name="how_4">সংকেত বলে দেয় কীভাবে খুঁজতে হবে। এটা বিনামূল্যে, সীমাহীন।</string>
+    <string name="settings_fair">এখানে জোর করে বিজ্ঞাপন নেই, জীবন নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে দাও</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছোঁও</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">কেসের খাতা</string>
+    <string name="album_progress">%1$d / %2$d কেস</string>
+    <string name="album_locked">কেস %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিলমোহর পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিলমোহর জিততে হবে</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা টানা খেলা: %1$d দিন</item>
+        <item quantity="other">সেরা টানা খেলা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর অভিযানের বাইরে %1$dটি কেসের সমাধান।</item>
+        <item quantity="other">আর অভিযানের বাইরে %1$dটি কেসের সমাধান।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

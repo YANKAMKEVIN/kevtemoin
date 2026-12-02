@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan kasus %1$d</string>
+    <string name="home_daily_locked">Kasus harian terbuka di kasus %1$d</string>
+    <string name="home_daily_done">Kasus harian terpecahkan</string>
+    <string name="home_daily_pitch">Satu kasus sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d kasus lagi</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">Pasar Besar</string>
+    <string name="stage_1">Perempatan</string>
+    <string name="stage_2">Halaman Pesta Nikah</string>
+    <string name="stage_3">Sekolah</string>
+    <string name="stage_4">Pelabuhan Ikan</string>
+    <string name="stage_5">Kampung di Malam Hari</string>
+
+    <!-- Partie -->
+    <string name="game_level">Kasus %1$d</string>
+    <string name="game_daily">Kasus harian</string>
+    <string name="game_hard">Kasus sulit</string>
+    <string name="game_beyond">Di luar kampanye</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_photo">Foto tempat kejadian</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">Masih bisa dapat %1$d bintang</item>
+    </plurals>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Ulangi</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s berkata: %2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">Tuduh</string>
+    <string name="witness_liar">PEMBOHONG</string>
+    <string name="witness_cleared">Berkata jujur</string>
+    <string name="witness_state_liar">ketahuan, berbohong</string>
+    <string name="witness_state_cleared">salah dituduh</string>
+    <string name="witness_state_ready">sentuh untuk menuduh</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">Langit</string>
+    <string name="item_clock">Jam dinding</string>
+    <string name="item_shop">Toko</string>
+    <string name="item_window">Kaca</string>
+    <string name="item_lamp">Lampu</string>
+    <string name="item_balloons">Balon-balon</string>
+    <string name="item_tea">Nampan teh</string>
+    <string name="item_cage">Kandang ayam</string>
+    <string name="item_fish">Baskom ikan</string>
+    <string name="item_moto">Motor</string>
+    <string name="item_goat">Kambing</string>
+    <string name="item_passerby">Orang lewat</string>
+    <string name="item_found">detail yang janggal</string>
+    <string name="item_hinted">di bawah kaca pembesar</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Ada kalimat yang tidak cocok dengan foto. Sentuh detail yang membantahnya.</string>
+    <string name="lesson_accuse">Detail yang dilingkari membantah sebuah kalimat. Sentuh saksi yang berbohong.</string>
+    <string name="lesson_find">Temukan dulu detail yang janggal, lalu sentuh saksi yang berbohong.</string>
+    <string name="lesson_hint">Buntu? Petunjuk menjelaskan cara mencari, tanpa bermain untukmu.</string>
+    <string name="upcoming">Kasus %1$d: %2$s</string>
+    <string name="feature_counting">benda yang harus dihitung</string>
+    <string name="feature_people">saksi yang bercerita tentang diri sendiri</string>
+    <string name="feature_hearsay">saksi yang bercerita tentang orang lain</string>
+    <string name="feature_passerby">orang lewat yang mengaburkan jejak</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Penyelidikanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Ketahuan!</string>
+    <string name="win_title_1">Kasus ditutup!</string>
+    <string name="win_title_2">Jeli sekali!</string>
+    <string name="win_title_3">Mata elang!</string>
+    <string name="win_title_4">Tertangkap basah!</string>
+    <string name="win_title_5">Penyelidikan beres!</string>
+    <string name="win_title_6">Kebenaran terungkap!</string>
+    <string name="win_title_7">Penciumanmu tajam!</string>
+    <string name="win_praise_3">Tanpa bantuan dan tanpa salah: kerja inspektur sejati.</string>
+    <string name="win_praise_2">Tanpa satu petunjuk pun: hebat.</string>
+    <string name="win_praise_1">Kasus terpecahkan, dengan sedikit bantuan.</string>
+    <string name="win_chest_open">Peti terbuka! Stempel “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di kasus berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Bukan dia pembohongnya!</string>
+    <string name="lost_retry">Tuduh orang lain</string>
+    <string name="lost_restart">Ulangi kasus</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Baca kesaksiannya: hanya satu saksi yang berbohong, dan fotonya membuktikannya.</string>
+    <string name="how_2">Sentuh detail di foto yang membantah sebuah kalimat: detail itu dilingkari emas.</string>
+    <string name="how_3">Lalu sentuh saksi yang berbohong. Salah tebak hanya mengurangi satu bintang, tidak pernah mengakhiri permainan.</string>
+    <string name="how_4">Petunjuk menjelaskan cara mencari. Gratis dan tanpa batas.</string>
+    <string name="settings_fair">Tanpa iklan paksa, tanpa nyawa, tanpa menunggu, tanpa akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progres saya</string>
+    <string name="settings_reset_confirm">Sentuh lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">Buku catatan kasus</string>
+    <string name="album_progress">%1$d / %2$d kasus</string>
+    <string name="album_locked">Terbuka di kasus %1$d</string>
+    <string name="album_stamp_done">Stempel didapat</string>
+    <string name="album_stamp_todo">Stempel yang bisa didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Ditambah %1$d kasus terpecahkan di luar kampanye.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

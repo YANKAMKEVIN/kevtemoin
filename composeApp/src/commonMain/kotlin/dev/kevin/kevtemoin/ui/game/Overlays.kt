@@ -36,6 +36,7 @@ import dev.kevin.kevtemoin.ui.components.ButtonStyle
 import dev.kevin.kevtemoin.ui.components.Mascot
 import dev.kevin.kevtemoin.ui.components.Mood
 import dev.kevin.kevtemoin.ui.components.Panel
+import dev.kevin.kevtemoin.ui.text.lexicon
 import dev.kevin.kevtemoin.ui.theme.Dimens
 import dev.kevin.kevtemoin.ui.theme.Spacing
 import dev.kevin.kevtemoin.ui.theme.TemoinColors
@@ -131,7 +132,7 @@ fun LostOverlay(
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    overlay.reason,
+                    lexicon().render(overlay.reason),
                     style = TemoinTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),

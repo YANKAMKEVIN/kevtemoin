@@ -10,7 +10,7 @@ import dev.kevin.kevtemoin.domain.model.Status
 import dev.kevin.kevtemoin.domain.session.GameSession
 import dev.kevin.kevtemoin.domain.session.SavedRun
 import dev.kevin.kevtemoin.domain.text.Explain
-import dev.kevin.kevtemoin.domain.text.Phrases
+import dev.kevin.kevtemoin.domain.text.Line
 import dev.kevin.kevtemoin.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevtemoin.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevtemoin.domain.usecase.RecordWinUseCase
@@ -76,7 +76,7 @@ class GameController(
         }
         session = GameSession(case, saved ?: SavedRun())
         scene = CaseScene(case, deps.timing).also { it.reset(session.state, appearFrom = deps.clock()) }
-        val cards = case.witnesses.mapIndexed { i, w -> WitnessCard(w.name, w.initial, Phrases.claim(case, i)) }
+        val cards = case.witnesses.indices.map { WitnessCard(Explain.who(case, it), Explain.claim(case, it)) }
         mutable = MutableStateFlow(snapshot(GameUiState(mode, session.state, cards)))
         state = mutable.asStateFlow()
         deps.feedback.appear()
@@ -117,7 +117,7 @@ class GameController(
             }
             MoveResult.NeedDetail -> {
                 deps.feedback.needDetail()
-                mutable.update { it.copy(note = Note(Explain.NEED_DETAIL, Tone.WARN, ++noteStamp)) }
+                mutable.update { it.copy(note = Note(Line.NeedDetail, Tone.WARN, ++noteStamp)) }
             }
             else -> Unit
         }

@@ -4,6 +4,8 @@ import dev.kevin.kevtemoin.domain.campaign.Feature
 import dev.kevin.kevtemoin.domain.campaign.Lesson
 import dev.kevin.kevtemoin.domain.model.CaseState
 import dev.kevin.kevtemoin.domain.session.Hint
+import dev.kevin.kevtemoin.domain.text.Line
+import dev.kevin.kevtemoin.domain.text.Who
 
 /** Ce qu'on joue : une affaire de la campagne, ou l'affaire du jour. */
 sealed interface GameMode {
@@ -27,7 +29,7 @@ sealed interface Overlay {
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
         /** Le menteur et la preuve, en une phrase. */
-        val verdict: String,
+        val verdict: Line,
         /** Affaires restantes avant le prochain coffre (campagne seulement). */
         val toChest: Int,
         /** Quartier dont le coffre vient de s'ouvrir, ou -1. */
@@ -40,7 +42,7 @@ sealed interface Overlay {
 
     /** Fausse accusation : [reason] explique pourquoi ce témoin disait vrai. */
     data class Lost(
-        val reason: String,
+        val reason: Line,
     ) : Overlay
 }
 
@@ -49,16 +51,15 @@ enum class Tone { INFO, GOOD, WARN }
 
 /** Une phrase de l'inspectrice dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
 data class Note(
-    val text: String,
+    val line: Line,
     val tone: Tone,
     val stamp: Int,
 )
 
-/** La carte d'un témoin : son nom, son initiale (sur son badge) et sa phrase. */
+/** La carte d'un témoin : qui il est et sa phrase (mise en mots par l'interface, dans la langue choisie). */
 data class WitnessCard(
-    val name: String,
-    val initial: Char,
-    val claim: String,
+    val who: Who,
+    val claim: Line.Claim,
 )
 
 data class GameUiState(

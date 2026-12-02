@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第%1$d案</string>
+    <string name="home_daily_locked">第%1$d案后开放每日一案</string>
+    <string name="home_daily_done">今日案件已破</string>
+    <string name="home_daily_pitch">每天一个案子，人人都一样</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再破%1$d案开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续%1$d天</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">大集市</string>
+    <string name="stage_1">十字路口</string>
+    <string name="stage_2">婚礼大院</string>
+    <string name="stage_3">学校</string>
+    <string name="stage_4">渔港</string>
+    <string name="stage_5">夜里的街区</string>
+
+    <!-- Partie -->
+    <string name="game_level">第%1$d案</string>
+    <string name="game_daily">每日一案</string>
+    <string name="game_hard">难案</string>
+    <string name="game_beyond">战役之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_photo">现场照片</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">还能拿%1$d颗星</item>
+    </plurals>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s说：%2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">指认</string>
+    <string name="witness_liar">说谎者</string>
+    <string name="witness_cleared">说的是实话</string>
+    <string name="witness_state_liar">已揭穿，说了谎</string>
+    <string name="witness_state_cleared">被冤枉了</string>
+    <string name="witness_state_ready">点击指认</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">天空</string>
+    <string name="item_clock">时钟</string>
+    <string name="item_shop">店铺</string>
+    <string name="item_window">玻璃</string>
+    <string name="item_lamp">灯</string>
+    <string name="item_balloons">气球</string>
+    <string name="item_tea">茶盘</string>
+    <string name="item_cage">鸡笼</string>
+    <string name="item_fish">鱼盆</string>
+    <string name="item_moto">摩托车</string>
+    <string name="item_goat">山羊</string>
+    <string name="item_passerby">路人</string>
+    <string name="item_found">不对劲的细节</string>
+    <string name="item_hinted">放大镜下</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">有一句证词和照片对不上。点出揭穿它的细节。</string>
+    <string name="lesson_accuse">圈出的细节揭穿了一句证词。点击说谎的证人。</string>
+    <string name="lesson_find">先找出不对劲的细节，再点击说谎的证人。</string>
+    <string name="lesson_hint">卡住了？提示会教你怎么找，但不会替你玩。</string>
+    <string name="upcoming">第%1$d案：%2$s</string>
+    <string name="feature_counting">需要清点的数量</string>
+    <string name="feature_people">说自己的证人</string>
+    <string name="feature_hearsay">说别人的证人</string>
+    <string name="feature_passerby">扰乱线索的路人</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的调查已保存，每一步都在。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">揭穿了！</string>
+    <string name="win_title_1">结案！</string>
+    <string name="win_title_2">好眼力！</string>
+    <string name="win_title_3">火眼金睛！</string>
+    <string name="win_title_4">人赃俱获！</string>
+    <string name="win_title_5">调查完成！</string>
+    <string name="win_title_6">真相大白！</string>
+    <string name="win_title_7">嗅觉真灵！</string>
+    <string name="win_praise_3">没靠帮助也没出错：真正的探长水准。</string>
+    <string name="win_praise_2">一个提示都没用：干得漂亮。</string>
+    <string name="win_praise_1">案子破了，借了点小帮助。</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”印章收进了你的笔记本。</string>
+    <string name="win_unlock">下一案：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">这不是说谎者！</string>
+    <string name="lost_retry">指认别人</string>
+    <string name="lost_restart">重新开始这一案</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">读证词：只有一个证人在说谎，照片能证明。</string>
+    <string name="how_2">在照片上点出揭穿某句证词的细节：它会被金圈圈住。</string>
+    <string name="how_3">然后点击说谎的证人。认错只扣一颗星，绝不会输掉游戏。</string>
+    <string name="how_4">提示会解释怎么找。免费，不限次数。</string>
+    <string name="settings_fair">这里没有强制广告，没有体力，不用等待，不用注册。全部可离线游玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次清除全部</string>
+    <string name="settings_version">版本%1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">案件笔记本</string>
+    <string name="album_progress">%1$d / %2$d 案</string>
+    <string name="album_locked">第%1$d案开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另有%1$d个战役之外的案子已破。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

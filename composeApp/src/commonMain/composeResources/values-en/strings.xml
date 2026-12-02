@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume case %1$d</string>
+    <string name="home_daily_locked">Daily case unlocks at case %1$d</string>
+    <string name="home_daily_done">Daily case solved</string>
+    <string name="home_daily_pitch">One case a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d case</item>
+        <item quantity="other">Chest in %1$d cases</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">The Big Market</string>
+    <string name="stage_1">The Crossroads</string>
+    <string name="stage_2">The Wedding Yard</string>
+    <string name="stage_3">The School</string>
+    <string name="stage_4">The Fishing Port</string>
+    <string name="stage_5">The Neighbourhood at Night</string>
+
+    <!-- Partie -->
+    <string name="game_level">Case %1$d</string>
+    <string name="game_daily">Daily case</string>
+    <string name="game_hard">Tough case</string>
+    <string name="game_beyond">Beyond the campaign</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_photo">The photo of the scene</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">%1$d star still possible</item>
+        <item quantity="other">%1$d stars still possible</item>
+    </plurals>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">%1$s says: %2$s</string>
+    <string name="witness_quote">“%1$s”</string>
+    <string name="witness_accuse">Accuse</string>
+    <string name="witness_liar">LIAR</string>
+    <string name="witness_cleared">Told the truth</string>
+    <string name="witness_state_liar">unmasked, lied</string>
+    <string name="witness_state_cleared">wrongly accused</string>
+    <string name="witness_state_ready">tap to accuse</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">The sky</string>
+    <string name="item_clock">The clock</string>
+    <string name="item_shop">The shop</string>
+    <string name="item_window">The window</string>
+    <string name="item_lamp">The lamp</string>
+    <string name="item_balloons">The balloons</string>
+    <string name="item_tea">The tea tray</string>
+    <string name="item_cage">The chicken cage</string>
+    <string name="item_fish">The fish basin</string>
+    <string name="item_moto">The motorbike</string>
+    <string name="item_goat">The goat</string>
+    <string name="item_passerby">A passer-by</string>
+    <string name="item_found">the detail that doesn’t add up</string>
+    <string name="item_hinted">under the magnifying glass</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">One statement doesn’t match the photo. Tap the detail that proves it wrong.</string>
+    <string name="lesson_accuse">The circled detail disproves a statement. Tap the witness who’s lying.</string>
+    <string name="lesson_find">First find the detail that doesn’t add up, then tap the witness who’s lying.</string>
+    <string name="lesson_hint">Stuck? The hint shows you how to search, without playing for you.</string>
+    <string name="upcoming">Case %1$d: %2$s</string>
+    <string name="feature_counting">things to count</string>
+    <string name="feature_people">witnesses talking about themselves</string>
+    <string name="feature_hearsay">witnesses talking about others</string>
+    <string name="feature_passerby">passers-by muddying the trail</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your investigation is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Unmasked!</string>
+    <string name="win_title_1">Case closed!</string>
+    <string name="win_title_2">Well spotted!</string>
+    <string name="win_title_3">Eagle eye!</string>
+    <string name="win_title_4">Caught red-handed!</string>
+    <string name="win_title_5">Case cracked!</string>
+    <string name="win_title_6">The truth comes out!</string>
+    <string name="win_title_7">What a nose!</string>
+    <string name="win_praise_3">No help, no mistakes: real detective work.</string>
+    <string name="win_praise_2">Not a single hint: well played.</string>
+    <string name="win_praise_1">Case solved, with a little nudge.</string>
+    <string name="win_chest_open">Chest opened! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next case: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">That wasn’t the liar!</string>
+    <string name="lost_retry">Accuse someone else</string>
+    <string name="lost_restart">Restart the case</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Read the statements: only one witness is lying, and the photo proves it.</string>
+    <string name="how_2">Tap the detail in the photo that disproves a statement: it gets a gold circle.</string>
+    <string name="how_3">Then tap the witness who’s lying. A mistake costs a star, never the game.</string>
+    <string name="how_4">The hint explains how to search. It’s free and unlimited.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">Case notebook</string>
+    <string name="album_progress">%1$d / %2$d cases</string>
+    <string name="album_locked">Opens at case %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to win</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Plus %1$d case solved beyond the campaign.</item>
+        <item quantity="other">Plus %1$d cases solved beyond the campaign.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

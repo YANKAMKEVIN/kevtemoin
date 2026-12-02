@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة القضية %1$d</string>
+    <string name="home_daily_locked">قضية اليوم تُفتح بعد القضية %1$d</string>
+    <string name="home_daily_done">حُلّت قضية اليوم</string>
+    <string name="home_daily_pitch">قضية واحدة كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d قضية</item>
+        <item quantity="one">صندوق بعد قضية واحدة</item>
+        <item quantity="two">صندوق بعد قضيتين</item>
+        <item quantity="few">صندوق بعد %1$d قضايا</item>
+        <item quantity="many">صندوق بعد %1$d قضية</item>
+        <item quantity="other">صندوق بعد %1$d قضية</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">السوق الكبير</string>
+    <string name="stage_1">مفترق الطرق</string>
+    <string name="stage_2">ساحة العرس</string>
+    <string name="stage_3">المدرسة</string>
+    <string name="stage_4">ميناء الصيد</string>
+    <string name="stage_5">الحي ليلًا</string>
+
+    <!-- Partie -->
+    <string name="game_level">القضية %1$d</string>
+    <string name="game_daily">قضية اليوم</string>
+    <string name="game_hard">قضية صعبة</string>
+    <string name="game_beyond">خارج الحملة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_photo">صورة مكان الحادث</string>
+    <plurals name="game_stars_left">
+        <item quantity="zero">ما زال بإمكانك نيل %1$d نجمة</item>
+        <item quantity="one">ما زال بإمكانك نيل نجمة واحدة</item>
+        <item quantity="two">ما زال بإمكانك نيل نجمتين</item>
+        <item quantity="few">ما زال بإمكانك نيل %1$d نجوم</item>
+        <item quantity="many">ما زال بإمكانك نيل %1$d نجمة</item>
+        <item quantity="other">ما زال بإمكانك نيل %1$d نجمة</item>
+    </plurals>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إعادة</string>
+
+    <!-- Témoins -->
+    <string name="witness_says">يقول %1$s: %2$s</string>
+    <string name="witness_quote">«%1$s»</string>
+    <string name="witness_accuse">اتّهِم</string>
+    <string name="witness_liar">كاذب</string>
+    <string name="witness_cleared">كان صادقًا</string>
+    <string name="witness_state_liar">انكشف، لقد كذب</string>
+    <string name="witness_state_cleared">اتُّهم ظلمًا</string>
+    <string name="witness_state_ready">المس للاتهام</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">السماء</string>
+    <string name="item_clock">الساعة</string>
+    <string name="item_shop">الدكان</string>
+    <string name="item_window">الزجاج</string>
+    <string name="item_lamp">المصباح</string>
+    <string name="item_balloons">البالونات</string>
+    <string name="item_tea">صينية الشاي</string>
+    <string name="item_cage">قفص الدجاج</string>
+    <string name="item_fish">طست السمك</string>
+    <string name="item_moto">الدراجة النارية</string>
+    <string name="item_goat">العنزة</string>
+    <string name="item_passerby">عابر سبيل</string>
+    <string name="item_found">التفصيل الذي لا يتطابق</string>
+    <string name="item_hinted">تحت العدسة المكبّرة</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">جملة لا تتطابق مع الصورة. المس التفصيل الذي يكذّبها.</string>
+    <string name="lesson_accuse">التفصيل المحاط بدائرة يكذّب جملة. المس الشاهد الكاذب.</string>
+    <string name="lesson_find">ابحث أولًا عن التفصيل الذي لا يتطابق، ثم المس الشاهد الكاذب.</string>
+    <string name="lesson_hint">علِقت؟ التلميح يشرح لك كيف تبحث، دون أن يلعب بدلًا منك.</string>
+    <string name="upcoming">القضية %1$d: %2$s</string>
+    <string name="feature_counting">أشياء يجب عدّها</string>
+    <string name="feature_people">شهود يتحدثون عن أنفسهم</string>
+    <string name="feature_hearsay">شهود يتحدثون عن الآخرين</string>
+    <string name="feature_passerby">عابرون يشوّشون الأدلة</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">تحقيقك محفوظ، خطوة بخطوة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">انكشف أمره!</string>
+    <string name="win_title_1">أُغلقت القضية!</string>
+    <string name="win_title_2">نظرة ثاقبة!</string>
+    <string name="win_title_3">عين الصقر!</string>
+    <string name="win_title_4">متلبّس بالجرم!</string>
+    <string name="win_title_5">انتهى التحقيق!</string>
+    <string name="win_title_6">ظهرت الحقيقة!</string>
+    <string name="win_title_7">يا لها من فطنة!</string>
+    <string name="win_praise_3">بلا مساعدة ولا خطأ: عمل مفتّشة حقيقية.</string>
+    <string name="win_praise_2">دون أي تلميح: أحسنت.</string>
+    <string name="win_praise_1">حُلّت القضية، بقليل من المساعدة.</string>
+    <string name="win_chest_open">فُتح الصندوق! انضم ختم «%1$s» إلى دفترك.</string>
+    <string name="win_unlock">في القضية التالية: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">لم يكن هذا الكاذب!</string>
+    <string name="lost_retry">اتّهم شخصًا آخر</string>
+    <string name="lost_restart">أعد القضية من البداية</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">اقرأ الشهادات: شاهد واحد فقط يكذب، والصورة تثبت ذلك.</string>
+    <string name="how_2">المس في الصورة التفصيل الذي يكذّب جملة: تحيط به دائرة ذهبية.</string>
+    <string name="how_3">ثم المس الشاهد الكاذب. الخطأ يكلّفك نجمة، لا الجولة أبدًا.</string>
+    <string name="how_4">التلميح يشرح كيف تبحث. إنه مجاني وبلا حدود.</string>
+    <string name="settings_fair">لا إعلانات إجبارية هنا، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">محو تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمحو كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">دفتر القضايا</string>
+    <string name="album_progress">%1$d / %2$d قضية</string>
+    <string name="album_locked">يُفتح عند القضية %1$d</string>
+    <string name="album_stamp_done">حصلت على الختم</string>
+    <string name="album_stamp_todo">ختم لم يُربح بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d قضية محلولة خارج الحملة.</item>
+        <item quantity="one">وقضية واحدة محلولة خارج الحملة.</item>
+        <item quantity="two">وقضيتان محلولتان خارج الحملة.</item>
+        <item quantity="few">و%1$d قضايا محلولة خارج الحملة.</item>
+        <item quantity="many">و%1$d قضية محلولة خارج الحملة.</item>
+        <item quantity="other">و%1$d قضية محلولة خارج الحملة.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

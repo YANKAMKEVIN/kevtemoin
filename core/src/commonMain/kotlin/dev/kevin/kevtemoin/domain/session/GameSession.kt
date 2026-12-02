@@ -8,6 +8,7 @@ import dev.kevin.kevtemoin.domain.rules.Rules
 import dev.kevin.kevtemoin.domain.solver.Verdict
 import dev.kevin.kevtemoin.domain.solver.Verifier
 import dev.kevin.kevtemoin.domain.text.Explain
+import dev.kevin.kevtemoin.domain.text.Line
 
 /** Les marches de l'indice : la méthode, puis la loupe, puis (détail trouvé) le sujet à comparer. */
 enum class HintStep { METHOD, ZONE, COMPARE }
@@ -15,7 +16,7 @@ enum class HintStep { METHOD, ZONE, COMPARE }
 /** Un indice qui explique le raisonnement ; [focus] est l'élément autour duquel la loupe se pose. */
 data class Hint(
     val step: HintStep,
-    val text: String,
+    val line: Line,
     val focus: Int? = null,
 )
 

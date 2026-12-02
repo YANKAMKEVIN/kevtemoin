@@ -32,6 +32,8 @@ import dev.kevin.kevtemoin.domain.solver.Verifier
 import dev.kevin.kevtemoin.domain.usecase.TodayUseCase
 import dev.kevin.kevtemoin.presentation.AppConfig
 import dev.kevin.kevtemoin.presentation.home.HomeViewModel
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -63,7 +65,7 @@ class AppJourneyTest {
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(frenchStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )
@@ -72,6 +74,9 @@ class AppJourneyTest {
 
     @AfterTest
     fun stop() = stopKoin()
+
+    /** La machine de test peut être en anglais : on joue en français, la langue des textes cherchés. */
+    private fun frenchStore() = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
 
     private val progress: Progress
         get() =
